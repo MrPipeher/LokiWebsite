@@ -134,6 +134,50 @@
       border-radius: 12px;
     }
     @media (max-width: 560px) { .install-guide { margin-top: 20px; } }
+    .topup-notice {
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border: 1px solid rgba(74,222,128,0.3);
+      background: rgba(74,222,128,0.08);
+      color: var(--green);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .topup {
+      margin-top: 20px;
+      padding: 18px;
+      border: 1px solid rgba(56,189,248,0.28);
+      background: rgba(56,189,248,0.06);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topup .topup-copy { flex: 1; min-width: 240px; }
+    .topup .topup-title { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; color: #fff; }
+    .topup .topup-sub { color: var(--text-muted); font-size: 0.82rem; line-height: 1.5; margin: 0; }
+    .topup .topup-warning { color: #fbbf24; font-size: 0.75rem; line-height: 1.5; margin-top: 6px; }
+    .topup .topup-buy { display: flex; flex-direction: column; gap: 6px; min-width: 190px; }
+    .topup-input {
+      width: 100%;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .topup-input:focus { border-color: rgba(56,189,248,0.55); box-shadow: 0 0 0 3px rgba(56,189,248,0.12); }
+    .topup-total { color: #7dd3fc; font-size: 0.8rem; text-align: center; font-family: 'JetBrains Mono', monospace; }
+    .topup .btn { width: 100%; }
+    @media (max-width: 560px) {
+      .topup { flex-direction: column; align-items: stretch; }
+      .topup .topup-buy { min-width: 0; }
+    }
     .note { color: var(--text-muted); font-size: 0.8rem; line-height: 1.6; margin-top: 22px; }
     .note a { color: var(--accent-gold); }
   </style>
@@ -156,6 +200,8 @@
       <div class="error" id="errorLine"></div>
 
       <div class="result" id="result" hidden>
+        <div class="topup-notice" id="topupNotice" hidden>Payment received — your new queries will appear below. Refresh if the balance has not updated.</div>
+
         <div class="plan-head">
           <div>
             <div class="plan-name" id="planName"></div>
@@ -179,6 +225,19 @@
             <p class="sub" id="upgradeSub"></p>
           </div>
           <button class="btn btn-primary" id="upgradeBtn" onclick="startUpgrade()">Upgrade</button>
+        </div>
+
+        <div class="topup" id="topupBox" hidden>
+          <div class="topup-copy">
+            <div class="topup-title"><i class="ph-bold ph-plus-circle"></i> Need more queries?</div>
+            <p class="topup-sub" id="topupSub"></p>
+            <p class="topup-warning" id="topupWarning"></p>
+          </div>
+          <div class="topup-buy">
+            <input class="topup-input" id="topupQueries" type="number" min="500" max="10000" step="100" value="500" inputmode="numeric" aria-label="Extra queries">
+            <div class="topup-total" id="topupTotal"></div>
+            <button class="btn btn-primary" id="topupBtn" onclick="startTopup()">Buy queries</button>
+          </div>
         </div>
 
         <div class="actions">
@@ -206,12 +265,26 @@
     const BACKEND_URL = "https://d1q4n4qb8q811f.cloudfront.net";
     const PLAN_LABEL = { '1day': '1-Day', '7days': '7-Day', '30days': '30-Day', 'lifetime': 'Lifetime' };
     let current = null;
+    let currentTopup = null;
 
     function formatDate(value) {
       if (!value) return 'Not activated yet';
       const date = new Date(value);
       if (Number.isNaN(date.getTime())) return '—';
       return date.toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    }
+
+    function formatExpiry(licence) {
+      if (!licence.expiresAt) {
+        return licence.plan.duration === 'lifetime' ? 'Never — monthly reset' : 'Not activated yet';
+      }
+      const date = new Date(licence.expiresAt);
+      if (Number.isNaN(date.getTime())) return '—';
+      const formatted = formatDate(licence.expiresAt);
+      const ms = date.getTime() - Date.now();
+      if (ms <= 0) return `${formatted} (expired)`;
+      const days = Math.ceil(ms / 86400000);
+      return `${formatted} (${days} day${days === 1 ? '' : 's'} left)`;
     }
 
     function setText(id, value) {
@@ -266,7 +339,7 @@
       document.getElementById('result').hidden = false;
       setText('planName', licence.plan.name);
       setText('planProgram', `${licence.plan.program || ''} • ${PLAN_LABEL[licence.plan.duration] || licence.plan.duration || ''}`);
-      setText('expires', formatDate(licence.expiresAt));
+      setText('expires', formatExpiry(licence));
       const fmt = (n) => Number(n).toLocaleString('en-US');
       setText('queries', licence.usage.remaining == null ? (licence.plan.queries || '—') : `${fmt(licence.usage.remaining)} left${licence.usage.limit ? ` of ${fmt(licence.usage.limit)}` : ''}`);
       setText('shots', licence.plan.screenshots == null ? '—' : `${licence.plan.screenshots} per question`);
@@ -304,6 +377,71 @@
       } else {
         box.hidden = true;
       }
+      renderTopup(data);
+    }
+
+    function renderTopup(data) {
+      const box = document.getElementById('topupBox');
+      const offer = data.topup || null;
+      currentTopup = offer;
+      if (!offer) { box.hidden = true; return; }
+      box.hidden = false;
+
+      const input = document.getElementById('topupQueries');
+      input.min = offer.minQueries;
+      input.max = offer.maxQueries;
+      const currentValue = Number(input.value);
+      if (!Number.isInteger(currentValue) || currentValue < offer.minQueries || currentValue > offer.maxQueries) {
+        input.value = offer.minQueries;
+      }
+
+      document.getElementById('topupSub').innerHTML = `Add any amount from ${offer.minQueries.toLocaleString('en-US')} to ${offer.maxQueries.toLocaleString('en-US')} at <strong>$${(offer.rateCents / 100).toFixed(2)}</strong> per query.`;
+      const warning = document.getElementById('topupWarning');
+      if (offer.resetsAt) {
+        warning.textContent = `These queries last until your monthly reset on ${formatDate(offer.resetsAt)}. Unused top-up queries do not carry over.`;
+      } else if (offer.expiresAt) {
+        warning.textContent = `These queries expire with this key on ${formatDate(offer.expiresAt)} and do not transfer to a new key.`;
+      } else {
+        warning.textContent = 'These queries do not transfer to a new key.';
+      }
+      updateTopupTotal();
+    }
+
+    function updateTopupTotal() {
+      if (!currentTopup) return;
+      const queries = Number(document.getElementById('topupQueries').value);
+      const total = document.getElementById('topupTotal');
+      if (!Number.isFinite(queries) || queries <= 0) { total.textContent = ''; return; }
+      total.textContent = `${queries.toLocaleString('en-US')} queries · $${((queries * currentTopup.rateCents) / 100).toFixed(2)}`;
+    }
+
+    async function startTopup() {
+      if (!currentTopup || !current) return;
+      const input = document.getElementById('topupQueries');
+      const queries = Number(input.value);
+      const errorLine = document.getElementById('errorLine');
+      if (!Number.isInteger(queries) || queries < currentTopup.minQueries || queries > currentTopup.maxQueries) {
+        errorLine.textContent = `Enter between ${currentTopup.minQueries.toLocaleString('en-US')} and ${currentTopup.maxQueries.toLocaleString('en-US')} queries.`;
+        return;
+      }
+      errorLine.textContent = '';
+      const btn = document.getElementById('topupBtn');
+      btn.disabled = true;
+      btn.textContent = 'Opening checkout...';
+      try {
+        const response = await fetch(`${BACKEND_URL}/api/stripe/create-topup-session`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ key: document.getElementById('keyInput').value.trim(), queries }),
+        });
+        const data = await response.json();
+        if (data.url) { window.location.href = data.url; return; }
+        errorLine.textContent = data.error || 'Could not start the top-up.';
+      } catch (_) {
+        errorLine.textContent = 'Could not start the top-up. Try again.';
+      }
+      btn.disabled = false;
+      btn.textContent = 'Buy queries';
     }
 
     async function startUpgrade() {
@@ -338,7 +476,7 @@
         `License key: ${key}`,
         `Plan: ${licence.plan.name}`,
         `Status: ${licence.status}`,
-        `Expires: ${formatDate(licence.expiresAt)}`,
+        `Expires: ${formatExpiry(licence)}`,
         '',
         'Manage or upgrade this license:',
         'https://loki.live/manage',
@@ -362,6 +500,14 @@
     document.getElementById('keyInput').addEventListener('keydown', (event) => {
       if (event.key === 'Enter') lookup();
     });
+    document.getElementById('topupQueries').addEventListener('input', updateTopupTotal);
+
+    if (new URLSearchParams(window.location.search).get('topup') === 'success') {
+      document.getElementById('topupNotice').hidden = false;
+      setTimeout(() => {
+        if (document.getElementById('keyInput').value.trim()) lookup();
+      }, 1800);
+    }
 
     const saved = sessionStorage.getItem('loki_key');
     if (saved) {
