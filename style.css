@@ -1124,6 +1124,8 @@ p {
   font-size: 1.1rem;
   flex-shrink: 0;
 }
+.plan-features li.feature-no i { color: #f87171; }
+.plan-features li.feature-no { color: var(--text-muted); }
 .pricing-card.founder .plan-features li i {
   color: var(--accent-gold);
 }
