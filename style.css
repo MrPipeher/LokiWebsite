@@ -932,6 +932,18 @@ p {
   margin-bottom: 40px;
 }
 
+/* Two-plan ladder: Basic / Pro */
+.pricing-grid.two-up {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 860px) {
+  .pricing-grid.two-up { grid-template-columns: 1fr; }
+}
+
 /* Four-plan ladder (1-Day / 7-Day / 30-Day / Lifetime) */
 .pricing-grid.four-up {
   grid-template-columns: repeat(4, minmax(0, 1fr));

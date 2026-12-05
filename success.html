@@ -316,7 +316,7 @@
     let currentPasscode = '3636=';
     let currentPlanText = '';
 
-    const PLAN_LABEL = { '1day': '1-Day', '7days': '7-Day', '30days': '30-Day', 'lifetime': 'Lifetime' };
+    const PLAN_LABEL = { basic: 'Basic', pro: 'Pro', '1day': '1-Day', '7days': '7-Day', '30days': '30-Day', 'lifetime': 'Lifetime' };
 
     async function loadSession() {
       const urlParams = new URLSearchParams(window.location.search);
@@ -345,7 +345,7 @@
           document.getElementById('passcodeText').innerText = currentPasscode;
           try { sessionStorage.setItem('loki_key', data.key); } catch (_) {}
           currentPlanText = data.duration
-            ? `${PLAN_LABEL[data.duration] || data.duration} licence${data.maxScreenshots ? ` · ${data.maxScreenshots} screenshot${data.maxScreenshots === 1 ? '' : 's'} per question` : ''}`
+            ? `${PLAN_LABEL[data.plan] || PLAN_LABEL[data.duration] || data.duration} licence${data.maxScreenshots ? ` · ${data.maxScreenshots} screenshot${data.maxScreenshots === 1 ? '' : 's'} per question` : ''}`
             : '';
           renderUpgrade();
           
@@ -385,7 +385,7 @@
       card.hidden = false;
       const price = `$${(currentUpgrade.priceCents / 100).toFixed(0)}`;
       const fmt = (n) => Number(n).toLocaleString('en-US');
-      document.getElementById('upgradeTitle').innerText = `Upgrade to ${currentUpgrade.label} Pro - ${price}`;
+      document.getElementById('upgradeTitle').innerText = `Upgrade to ${currentUpgrade.label} - ${price}`;
       document.getElementById('upgradeSub').innerText = `Keep the same key and HWID. You get ${fmt(currentUpgrade.queries)} queries and ${currentUpgrade.screenshots} screenshots per question, with no reinstall.`;
       document.getElementById('upgradeBtn').innerText = `Upgrade - ${price}`;
     }

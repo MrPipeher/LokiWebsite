@@ -263,7 +263,7 @@
 
   <script>
     const BACKEND_URL = "https://d1q4n4qb8q811f.cloudfront.net";
-    const PLAN_LABEL = { '1day': '1-Day', '7days': '7-Day', '30days': '30-Day', 'lifetime': 'Lifetime' };
+    const PLAN_LABEL = { basic: 'Basic', pro: 'Pro', '1day': '1-Day', '7days': '7-Day', '30days': '30-Day', 'lifetime': 'Lifetime' };
     let current = null;
     let currentTopup = null;
 
@@ -338,7 +338,7 @@
       const licence = data.licence;
       document.getElementById('result').hidden = false;
       setText('planName', licence.plan.name);
-      setText('planProgram', `${licence.plan.program || ''} • ${PLAN_LABEL[licence.plan.duration] || licence.plan.duration || ''}`);
+      setText('planProgram', `${licence.plan.program || ''} • ${PLAN_LABEL[licence.plan.plan] || PLAN_LABEL[licence.plan.duration] || licence.plan.duration || ''}`);
       setText('expires', formatExpiry(licence));
       const fmt = (n) => Number(n).toLocaleString('en-US');
       setText('queries', licence.usage.remaining == null ? (licence.plan.queries || '—') : `${fmt(licence.usage.remaining)} left${licence.usage.limit ? ` of ${fmt(licence.usage.limit)}` : ''}`);
@@ -371,7 +371,7 @@
       if (data.upgrade) {
         const price = `$${(data.upgrade.priceCents / 100).toFixed(0)}`;
         box.hidden = false;
-        setText('upgradeTitle', `Upgrade to ${data.upgrade.label} Pro - ${price}`);
+        setText('upgradeTitle', `Upgrade to ${data.upgrade.label} - ${price}`);
         setText('upgradeSub', `Same key and HWID. ${Number(data.upgrade.queries).toLocaleString('en-US')} queries and ${data.upgrade.screenshots} screenshots per question, no reinstall.`);
         document.getElementById('upgradeBtn').textContent = `Upgrade - ${price}`;
       } else {
