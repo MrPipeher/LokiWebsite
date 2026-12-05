@@ -944,6 +944,19 @@ p {
   .pricing-grid.two-up { grid-template-columns: 1fr; }
 }
 
+.pricing-upgrade-note {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: 760px;
+  margin: -8px auto 30px;
+}
+.pricing-upgrade-note a {
+  color: var(--accent-gold);
+  text-decoration: underline;
+}
+
 /* Four-plan ladder (1-Day / 7-Day / 30-Day / Lifetime) */
 .pricing-grid.four-up {
   grid-template-columns: repeat(4, minmax(0, 1fr));
