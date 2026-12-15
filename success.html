@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>Payment Confirmed — Loki HUD</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,6 +127,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      min-height: 44px;
       white-space: nowrap;
     }
     .btn-copy:hover { background: var(--accent-gold); color: #000; border-color: var(--accent-gold); }
@@ -170,6 +174,7 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     /* Mobile polish: card, key row and steps stay readable and in-frame */
     @media (max-width: 560px) {
+      body { padding: 16px; }
       .success-card { padding: 28px 18px; }
       h1 { font-size: 1.6rem; }
       .status-icon-success { width: 64px; height: 64px; font-size: 1.9rem; margin-bottom: 16px; }
@@ -231,6 +236,7 @@
     @media (max-width: 430px) {
       .cred-value-row { flex-direction: column; align-items: stretch; gap: 8px; }
       .btn-copy { justify-content: center; }
+      .key-display { font-size: 0.8rem; }
       .download-app-btn { font-size: 0.9rem; padding-left: 12px; padding-right: 12px; }
     }
   </style>

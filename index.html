@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Loki — Stealth Floating AI Companion & Homework Engine</title>
-  <meta name="description" content="Loki is a high-speed, unobtrusive desktop AI HUD designed for real-time problem solving, multi-shot screen queuing, and offline session archiving." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>Loki — AI Study Companion &amp; Homework Helper</title>
+  <meta name="description" content="Loki is a desktop AI study companion that breaks down homework step by step, saves every question and explanation, and keeps a review library you can revisit." />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-  <link rel="stylesheet" href="style.css?v=20261116c" />
-  <link rel="stylesheet" href="ui-fixes.css?v=20261117a" />
+  <link rel="stylesheet" href="style.css?v=20261214ad" />
+  <link rel="stylesheet" href="ui-fixes.css?v=20261214b" />
 </head>
 <body>
 
@@ -30,7 +33,7 @@
       <nav class="nav-links" id="navLinks">
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
-        <a href="#vouches">Vouches</a>
+        <a href="#faq">FAQ</a>
         <a href="manage.html">Manage</a>
         <a href="affiliate.html">Affiliates</a>
       </nav>
@@ -50,38 +53,42 @@
   <!-- Hero Section -->
   <section class="hero-section">
     <div class="container hero-container">
-      <div class="hero-badge">
-        <i class="ph-fill ph-shield-check"></i> Non-Intrusive Floating Desktop Engine
-      </div>
-      <h1 class="hero-title">
-        The Ultimate Stealth AI Overlay for <span class="gradient-text">Instant Answers</span> & Deep Study.
-      </h1>
-      <p class="hero-subtitle">
-        Capture multiple problem parts, solve complex math formulas in milliseconds, and float raw solutions completely invisible to screen recorders, Zoom, Teams, and Discord.
-      </p>
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <i class="ph-fill ph-shield-check"></i> Desktop Study Companion for Homework &amp; Revision
+        </div>
+        <h1 class="hero-title">
+          Your AI Study Companion for <span class="gradient-text">Instant Answers</span> &amp; Deeper Learning.
+        </h1>
+        <p class="hero-subtitle">
+          Capture any question and get the answer in seconds &mdash; just the letter with Short Answers on, or the full worked explanation with it off. Every solved question is saved to your local review library.
+        </p>
 
-      <div class="hero-actions">
-        <a href="#pricing" class="btn btn-primary btn-lg">
-          <i class="ph-bold ph-lightning"></i> Get Instant Access
-        </a>
-        <a href="#simulator" class="btn btn-outline btn-lg">
-          <i class="ph-fill ph-play-circle"></i> Try Interactive Simulator
-        </a>
-      </div>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-primary btn-lg">
+            <i class="ph-bold ph-lightning"></i> Get Instant Access
+          </a>
+          <a href="#simulator" class="btn btn-outline btn-lg">
+            <i class="ph-fill ph-play-circle"></i> Try Interactive Preview
+          </a>
+        </div>
+      </div><!-- /hero-copy -->
+    </div><!-- /hero-container -->
 
+    <div class="container hero-strip">
       <!-- Quick Feature Strip -->
       <div class="feature-strip">
         <div class="strip-item">
-          <i class="ph-bold ph-eye-slash"></i>
-          <span>100% Undetectable to Capture</span>
+          <i class="ph-bold ph-list-numbers"></i>
+          <span>Short Answers &amp; Step-by-Step</span>
         </div>
         <div class="strip-item">
-          <i class="ph-bold ph-stack"></i>
-          <span>Multi-Shot Diagram Queuing</span>
+          <i class="ph-bold ph-bookmarks"></i>
+          <span>Save &amp; Review Sessions</span>
         </div>
         <div class="strip-item">
           <i class="ph-bold ph-cpu"></i>
-          <span>BYOK: OpenAI, Gemini, Claude</span>
+          <span>Optional BYOK: OpenAI, Gemini, Claude</span>
         </div>
         <div class="strip-item">
           <i class="ph-bold ph-devices" style="color: #38bdf8;"></i>
@@ -91,22 +98,22 @@
     </div>
   </section>
 
-  <!-- 📊 LIVE NETWORK STATS -->
+  <!-- 📊 STUDENT COMMUNITY STATS -->
   <section id="stats" class="stats-band-section">
     <div class="container">
       <div class="stats-band">
         <div class="stats-band-head">
-          <span class="stats-live-pill"><span class="dot-live"></span> Live Network Activity</span>
+          <span class="stats-live-pill">Student Community</span>
           <h2 class="stats-band-title">Trusted by students worldwide</h2>
         </div>
         <div class="stats-band-grid">
           <div class="stats-band-cell">
-            <div class="stats-band-number"><span class="stats-band-count" data-count="300" data-suffix="+">0</span></div>
-            <div class="stats-band-label">Active Users</div>
+            <div class="stats-band-number"><span class="stats-band-count" data-count="600" data-suffix="+">0</span></div>
+            <div class="stats-band-label">Students Studying</div>
           </div>
           <div class="stats-band-cell">
             <div class="stats-band-number"><span class="stats-band-count" data-count="50000" data-suffix="+">0</span></div>
-            <div class="stats-band-label">Queries Processed</div>
+            <div class="stats-band-label">Questions Worked Through</div>
           </div>
           <div class="stats-band-cell">
             <div class="stats-band-number"><span class="stats-band-count" data-count="5.0" data-decimals="1">0</span><span class="stats-band-star">★</span></div>
@@ -114,141 +121,192 @@
           </div>
           <div class="stats-band-cell">
             <div class="stats-band-number">24/7</div>
-            <div class="stats-band-label">Live Support &amp; Updates</div>
+            <div class="stats-band-label">Support &amp; Updates</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 🛡️ INTERACTIVE SLIDER SHOWCASE -->
-  <section id="stealth-demo" class="section section-dark">
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="section section-dark how-section">
     <div class="container">
-      <div class="section-header">
-        <span class="pill-label">Hardware Invisibility</span>
-        <h2 class="section-title">What You See vs. What They See</h2>
-        <p class="section-desc">Drag the divider across the live screenshot to see how hardware-level window exclusion keeps Loki crystal clear on your screen while staying 100% absent from screen shares, recordings, and capture cards.</p>
-      </div>
+      <div class="how-grid">
+        <div class="how-copy">
+          <span class="pill-label">How it works</span>
+          <h2 class="how-title"><span class="how-title-line">Capture the question.</span> <span class="how-title-line">Get the answer.</span> <span class="how-title-line">Works for any subject.</span></h2>
 
-      <div class="stealth-wrapper">
-        <div class="stealth-legend">
-          <span class="s-label left"><i class="ph-bold ph-video-camera"></i> What They See</span>
-          <span class="stealth-hint"><i class="ph-bold ph-arrows-horizontal"></i> Drag the line to reveal</span>
-          <span class="s-label right"><i class="ph-bold ph-desktop"></i> What You See</span>
+          <ul class="how-points">
+            <li>
+              <span class="how-point-mark">01</span>
+              <span><strong>Capture</strong> &mdash; the question from your worksheet.</span>
+            </li>
+            <li>
+              <span class="how-point-mark">02</span>
+              <span><strong>Answer</strong> &mdash; Short Answers ON returns just the letter.</span>
+            </li>
+            <li>
+              <span class="how-point-mark">03</span>
+              <span><strong>Any subject</strong> &mdash; math, science, writing, and more.</span>
+            </li>
+          </ul>
         </div>
 
-        <div class="stealth-stage" id="stealthStage">
-          <!-- Background screenshot — the raw captured screen -->
-          <div class="stealth-bg" style="background-image: url('assets/test-preview.png');"></div>
+        <div class="how-visual">
+          <div class="how-stage">
+            <div class="how-glow" aria-hidden="true"></div>
 
-          <!-- Loki HUD overlay layer — revealed to the right of the wipe line -->
-          <div class="stealth-hud-layer" id="stealthHudLayer">
-            <div class="loki-window stealth-hud-window" aria-hidden="true">
-              <div class="loki-sidebar">
-                <button class="loki-btn active-bolt" type="button" tabindex="-1"><i class="ph-fill ph-lightning"></i></button>
-                <button class="loki-btn" type="button" tabindex="-1"><i class="ph-bold ph-camera"></i></button>
-                <button class="loki-btn" type="button" tabindex="-1"><i class="ph-bold ph-pencil-simple"></i></button>
-                <button class="loki-btn" type="button" tabindex="-1"><i class="ph-bold ph-trash"></i></button>
-                <button class="loki-btn" type="button" tabindex="-1"><i class="ph-bold ph-arrows-clockwise"></i></button>
-                <button class="loki-btn" type="button" tabindex="-1"><i class="ph-bold ph-gear"></i></button>
+            <div class="how-question-frame">
+              <img
+                class="how-question"
+                src="assets/captures/transparent/hero-question-card.png"
+                alt="A calculus practice question with four answer choices"
+                width="980"
+                height="570"
+                draggable="false"
+              >
+            </div>
+
+            <div class="how-answer-frame">
+              <img
+                class="how-answer"
+                src="assets/captures/transparent/hero-overlay-simple.png"
+                alt="Loki overlay with Short Answers on, showing the answer A"
+                width="400"
+                height="200"
+                draggable="false"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Panel Section -->
+  <section id="features" class="section section-dark features-panel-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill-label">Features</span>
+        <h2 class="section-title">Built for Speed, Clarity &amp; Deep Understanding</h2>
+        <p class="section-desc">Pick a feature to see a real capture from the desktop app.</p>
+      </div>
+
+      <div class="feature-panel">
+        <div class="feature-tabs" role="tablist" aria-label="Loki features">
+          <button type="button" class="feature-tab is-active" role="tab" id="ftab-capture" aria-selected="true" aria-controls="fpanel-capture" tabindex="0" data-feature="capture">
+            <span class="feature-tab-icon"><i class="ph-bold ph-cursor-click"></i></span>
+            <span class="feature-tab-body">
+              <span class="feature-tab-title">Capture</span>
+              <span class="feature-tab-desc">Grab the question from your work</span>
+            </span>
+          </button>
+          <button type="button" class="feature-tab" role="tab" id="ftab-multi" aria-selected="false" aria-controls="fpanel-multi" tabindex="-1" data-feature="multi">
+            <span class="feature-tab-icon"><i class="ph-bold ph-images-square"></i></span>
+            <span class="feature-tab-body">
+              <span class="feature-tab-title">Multi-image</span>
+              <span class="feature-tab-desc">Up to 5 screenshots per question</span>
+            </span>
+          </button>
+          <button type="button" class="feature-tab" role="tab" id="ftab-customize" aria-selected="false" aria-controls="fpanel-customize" tabindex="-1" data-feature="customize">
+            <span class="feature-tab-icon"><i class="ph-bold ph-sliders-horizontal"></i></span>
+            <span class="feature-tab-body">
+              <span class="feature-tab-title">Customize</span>
+              <span class="feature-tab-desc">Opacity, scale, colour, text-only</span>
+            </span>
+          </button>
+          <button type="button" class="feature-tab" role="tab" id="ftab-byok" aria-selected="false" aria-controls="fpanel-byok" tabindex="-1" data-feature="byok">
+            <span class="feature-tab-icon"><i class="ph-bold ph-cpu"></i></span>
+            <span class="feature-tab-body">
+              <span class="feature-tab-title">Custom AI</span>
+              <span class="feature-tab-desc">Use your own model and key</span>
+            </span>
+          </button>
+          <button type="button" class="feature-tab" role="tab" id="ftab-review" aria-selected="false" aria-controls="fpanel-review" tabindex="-1" data-feature="review">
+            <span class="feature-tab-icon"><i class="ph-bold ph-folder-star"></i></span>
+            <span class="feature-tab-body">
+              <span class="feature-tab-title">Review library</span>
+              <span class="feature-tab-desc">Saved locally as HTML pages</span>
+            </span>
+          </button>
+          <button type="button" class="feature-tab" role="tab" id="ftab-essay" aria-selected="false" aria-controls="fpanel-essay" tabindex="-1" data-feature="essay">
+            <span class="feature-tab-icon"><i class="ph-bold ph-pencil-simple"></i></span>
+            <span class="feature-tab-body">
+              <span class="feature-tab-title">Essays</span>
+              <span class="feature-tab-desc">Writing help, too</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="feature-panes">
+          <figure class="feature-pane is-active" id="fpanel-capture" role="tabpanel" aria-labelledby="ftab-capture" data-feature="capture" tabindex="0">
+            <img src="assets/captures/feature-capture.png" alt="Loki overlay confirming a screenshot was captured from an English worksheet" width="1410" height="881" loading="eager" decoding="async">
+          </figure>
+          <figure class="feature-pane feature-pane--multi" id="fpanel-multi" role="tabpanel" aria-labelledby="ftab-multi" data-feature="multi" tabindex="0" hidden>
+            <div class="mi-composition">
+              <div class="mi-card mi-card--graph">
+                <span class="mi-badge" aria-hidden="true">1</span>
+                <img src="assets/captures/raw/mi-graph.png" alt="Velocity-time graph question describing a car's motion" width="780" height="540" loading="lazy" decoding="async">
               </div>
-              <div class="loki-body">
-                <div class="loki-header-watermark"><i class="ph-fill ph-lightning"></i> LOKI</div>
-                <div class="loki-feed">
-                  <div class="feed-message">
-                    <p class="greeting-text">Reading the question and the four queued options…</p>
-                  </div>
-                  <div class="solution-box">
-                    <span class="sol-badge">Solved &bull; 240ms</span>
-                    <h4><strong>Answer: Option B</strong> &mdash; e<sup>x<sup>3</sup></sup> + C</h4>
-                    <p>u-substitution: let u = x<sup>3</sup>, so du = 3x<sup>2</sup> dx.</p>
-                  </div>
+              <div class="mi-card mi-card--question">
+                <span class="mi-badge mi-badge--bottom" aria-hidden="true">2</span>
+                <img src="assets/captures/raw/mi-question.png" alt="Multiple-choice question asking for the car's acceleration" width="900" height="360" loading="lazy" decoding="async">
+              </div>
+              <svg class="mi-arrow" viewBox="0 0 64 24" aria-hidden="true" focusable="false">
+                <path d="M3 12h55M48 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="mi-overlay">
+                <img src="assets/captures/transparent/mi-answer-cutout.png" alt="Loki overlay showing the worked acceleration calculation and final answer B" width="432" height="372" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </figure>
+          <figure class="feature-pane feature-pane--ui" id="fpanel-customize" role="tabpanel" aria-labelledby="ftab-customize" data-feature="customize" tabindex="0" hidden>
+            <div class="ui-composition">
+              <div class="ui-window">
+                <img src="assets/captures/features/settings-window.png" alt="Loki System Configuration window showing General controls for overlay opacity, UI scale, and text colour" width="698" height="539" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </figure>
+          <figure class="feature-pane feature-pane--ui" id="fpanel-byok" role="tabpanel" aria-labelledby="ftab-byok" data-feature="byok" tabindex="0" hidden>
+            <div class="ui-composition">
+              <div class="ui-window">
+                <img src="assets/captures/features/engine-window.png" alt="Loki Engine settings showing Custom AI, provider selection, model, and API key" width="699" height="536" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </figure>
+          <figure class="feature-pane feature-pane--ui feature-pane--review" id="fpanel-review" role="tabpanel" aria-labelledby="ftab-review" data-feature="review" tabindex="0" hidden>
+            <div class="review-composition">
+              <div class="review-copy">
+                <span class="review-kicker">Review library</span>
+                <h3 class="review-title">Every question, saved.</h3>
+                <ul class="review-points">
+                  <li>
+                    <span class="review-point-mark">01</span>
+                    <span><strong>Saved locally</strong> &mdash; every solved question becomes a local HTML page.</span>
+                  </li>
+                  <li>
+                    <span class="review-point-mark">02</span>
+                    <span><strong>Reopen offline</strong> &mdash; captures, explanation, and answer are all there.</span>
+                  </li>
+                  <li>
+                    <span class="review-point-mark">03</span>
+                    <span><strong>One page per question</strong> &mdash; revisit the method whenever you need it.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="review-stage">
+                <div class="review-sheet review-sheet--back review-sheet--back-a" aria-hidden="true"></div>
+                <div class="review-sheet review-sheet--back review-sheet--back-b" aria-hidden="true"></div>
+                <div class="review-sheet review-sheet--front">
+                  <img src="assets/captures/raw/review-card.png" alt="A saved Loki Review page showing captured physics questions, the worked equation, and the final answer" width="960" height="1750" loading="lazy" decoding="async">
                 </div>
               </div>
             </div>
-          </div>
-
-          <!-- Vertical wipe divider -->
-          <div class="stealth-divider" id="stealthDivider" role="slider" aria-label="Reveal Loki HUD overlay" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-            <span class="stealth-divider-line"></span>
-            <span class="stealth-divider-grip"><i class="ph-bold ph-arrows-horizontal"></i></span>
-          </div>
+          </figure>
+          <figure class="feature-pane" id="fpanel-essay" role="tabpanel" aria-labelledby="ftab-essay" data-feature="essay" tabindex="0" hidden>
+            <img src="assets/captures/feature-essay.png" alt="Essay writing prompt with a structured Loki response" width="1410" height="881" loading="lazy" decoding="async">
+          </figure>
         </div>
-
-        <p class="stealth-caption"><i class="ph-bold ph-shield-check"></i> Hardware-level window exclusion keeps Loki invisible to screen shares, recordings, and capture cards.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Vouches / Customer Reviews -->
-  <section id="vouches" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="pill-label">Vouches</span>
-        <h2 class="section-title">Real Reviews From Real Users</h2>
-        <p class="section-desc">Don't just take our word for it. Here's what the community is saying &mdash; hop into the Discord and join the students already studying smarter with Loki.</p>
-      </div>
-
-      <div class="vouch-showcase">
-        <div class="vouch-viewport" id="vouchViewport" role="button" tabindex="0" aria-label="Open the full-size customer review">
-          <div class="vouch-track" id="vouchTrack">
-            <!-- VOUCH-SLIDES:START | generated by tools/sync-reviews.mjs (newest first) -->
-            <img class="vouch-slide active" src="assets/reviews/Screenshot%202026-11-01%20084331.png" alt="Loki customer review 1" loading="eager" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084324.png" alt="Loki customer review 2" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084310.png" alt="Loki customer review 3" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084307.png" alt="Loki customer review 4" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084302.png" alt="Loki customer review 5" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084257.png" alt="Loki customer review 6" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084252.png" alt="Loki customer review 7" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084249.png" alt="Loki customer review 8" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084244.png" alt="Loki customer review 9" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084240.png" alt="Loki customer review 10" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084236.png" alt="Loki customer review 11" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084232.png" alt="Loki customer review 12" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084227.png" alt="Loki customer review 13" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084223.png" alt="Loki customer review 14" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084218.png" alt="Loki customer review 15" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084212.png" alt="Loki customer review 16" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-11-01%20084208.png" alt="Loki customer review 17" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044201.png" alt="Loki customer review 18" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044152.png" alt="Loki customer review 19" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044146.png" alt="Loki customer review 20" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044138.png" alt="Loki customer review 21" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044131.png" alt="Loki customer review 22" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044126.png" alt="Loki customer review 23" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044121.png" alt="Loki customer review 24" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044115.png" alt="Loki customer review 25" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044104.png" alt="Loki customer review 26" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044058.png" alt="Loki customer review 27" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044047.png" alt="Loki customer review 28" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044038.png" alt="Loki customer review 29" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044031.png" alt="Loki customer review 30" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044025.png" alt="Loki customer review 31" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044013.png" alt="Loki customer review 32" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044007.png" alt="Loki customer review 33" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20044001.png" alt="Loki customer review 34" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20043950.png" alt="Loki customer review 35" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20043942.png" alt="Loki customer review 36" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20043938.png" alt="Loki customer review 37" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20043915.png" alt="Loki customer review 38" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20043908.png" alt="Loki customer review 39" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20043902.png" alt="Loki customer review 40" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20043857.png" alt="Loki customer review 41" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20043853.png" alt="Loki customer review 42" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20043846.png" alt="Loki customer review 43" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20043831.png" alt="Loki customer review 44" loading="lazy" decoding="async">
-            <img class="vouch-slide" src="assets/reviews/Screenshot%202026-10-09%20043822.png" alt="Loki customer review 45" loading="lazy" decoding="async">
-            <!-- VOUCH-SLIDES:END -->
-          </div>
-        </div>
-        <p class="vouch-hint"><i class="ph-bold ph-magnifying-glass-plus"></i> Tap a vouch to read it full-size</p>
-      </div>
-
-      <div class="vouch-cta">
-        <a href="https://discord.gg/fab9WUG39U" target="_blank" rel="noopener" class="btn btn-discord btn-lg">
-          <i class="ph-bold ph-discord-logo"></i> Join the Discord Community
-        </a>
-        <p class="vouch-cta-note">Real vouches, straight from our community members.</p>
       </div>
     </div>
   </section>
@@ -258,8 +316,8 @@
     <div class="container">
       <div class="section-header">
         <span class="pill-label">Transparent Access</span>
-        <h2 class="section-title">Choose Your License Plan</h2>
-        <p class="section-desc">Select your operating system and plan duration for immediate on-screen key delivery and instant access. Screenshot allowances are <strong>per question</strong> &mdash; never a cap on your whole plan. Requires <strong>Windows 11 24H2+</strong> or <strong>macOS 15+</strong>, on a computer you own with <strong>administrator access</strong>.</p>
+        <h2 class="section-title">Choose Your Study Plan</h2>
+        <p class="section-desc">Select your operating system and plan for immediate key delivery and instant access. Screenshot allowances are <strong>per question</strong> &mdash; never a cap on your whole plan. Requires <strong>Windows 11 24H2+</strong> or <strong>macOS 15+</strong>, on a computer you own with <strong>administrator access</strong>.</p>
       </div>
 
       <!-- 💻 OS SELECTOR SWITCH -->
@@ -281,9 +339,9 @@
         <!-- Basic -->
         <div class="pricing-card" data-plan="basic">
           <div class="plan-header">
-            <span class="plan-badge">Browser Sessions</span>
+            <span class="plan-badge cyan"><i class="ph-bold ph-browser"></i> Browser extension only</span>
             <h3>Basic</h3>
-            <p>For browser exams and browser-extension exams in Chrome, Edge, Safari or Firefox. Thirty days of unlimited AI help, without the dedicated lockdown browsers.</p>
+            <p>A browser extension for Chrome, Edge, Safari, and Firefox. It works only inside those browsers &mdash; not in desktop apps or anywhere outside a browser. Includes 30 days of AI answers (up to 1,000 questions) and the saved review library.</p>
           </div>
           <div class="plan-price">
             <span class="currency">$</span>
@@ -293,11 +351,11 @@
           <ul class="plan-features">
             <li><i class="ph-bold ph-check"></i> <span>Required: <strong class="os-req-os">Windows 11</strong></span></li>
             <li><i class="ph-bold ph-check"></i> <span>Required: <strong>Admin Access</strong></span></li>
-            <li><i class="ph-bold ph-check"></i> <strong>30 Full Days</strong> Access</li>
-            <li><i class="ph-bold ph-check"></i> <strong>Unlimited AI Questions &amp; Screenshots</strong></li>
+            <li><i class="ph-bold ph-check"></i> <strong>30 Full Days</strong> of Access</li>
+            <li><i class="ph-bold ph-check"></i> <strong>1,000 AI Questions</strong></li>
             <li><i class="ph-bold ph-check"></i> <span>Up to <strong>5 Screenshots</strong> per Question <button type="button" class="shot-help" aria-label="How the screenshot limit works" onclick="toggleShotHelp(event)">?</button></span></li>
-            <li><i class="ph-bold ph-check"></i> <span>Browser &amp; browser-extension exams: <strong>Honorlock Extension, Proctorio</strong> &amp; more</span></li>
-            <li class="feature-no"><i class="ph-bold ph-x"></i> <span>Does NOT include full lockdown browsers &amp; desktop proctoring apps: <strong>Respondus LockDown Browser, Safe Exam Browser</strong> &amp; more</span></li>
+            <li><i class="ph-bold ph-check"></i> <span><strong>Browser extension only</strong> &mdash; Chrome, Edge, Safari, Firefox</span></li>
+            <li class="feature-no"><i class="ph-bold ph-x"></i> <span><strong>Not a desktop app</strong> &mdash; does not work in desktop apps or anywhere outside a browser</span></li>
           </ul>
           <button class="btn btn-outline btn-block btn-buy" onclick="openComplianceModal('basic')">
             <i class="ph-bold ph-lightning"></i> Get Basic
@@ -308,9 +366,9 @@
         <div class="pricing-card featured" data-plan="pro">
           <div class="featured-ribbon">Best Value</div>
           <div class="plan-header">
-            <span class="plan-badge gold">All Programs</span>
+            <span class="plan-badge gold"><i class="ph-bold ph-monitor"></i> Desktop app + browser extension</span>
             <h3>Pro</h3>
-            <p>Everything in Basic, plus every dedicated exam browser and desktop proctoring app. Thirty days of unlimited AI help for the hardest sessions.</p>
+            <p>Everything in Basic, plus a desktop app that works alongside compatible desktop study apps. Includes 30 days of AI help (up to 1,000 questions).</p>
           </div>
           <div class="plan-price">
             <span class="currency">$</span>
@@ -320,11 +378,11 @@
           <ul class="plan-features">
             <li><i class="ph-bold ph-check"></i> <span>Required: <strong class="os-req-os">Windows 11</strong></span></li>
             <li><i class="ph-bold ph-check"></i> <span>Required: <strong>Admin Access</strong></span></li>
-            <li><i class="ph-bold ph-check"></i> <strong>30 Full Days</strong> Access</li>
-            <li><i class="ph-bold ph-check"></i> <strong>Unlimited AI Questions &amp; Screenshots</strong></li>
+            <li><i class="ph-bold ph-check"></i> <strong>30 Full Days</strong> of Access</li>
+            <li><i class="ph-bold ph-check"></i> <strong>1,000 AI Questions</strong></li>
             <li><i class="ph-bold ph-check"></i> <span>Up to <strong>5 Screenshots</strong> per Question <button type="button" class="shot-help" aria-label="How the screenshot limit works" onclick="toggleShotHelp(event)">?</button></span></li>
-            <li><i class="ph-bold ph-check"></i> <strong>Everything in Basic</strong></li>
-            <li><i class="ph-bold ph-check"></i> <span>Full lockdown browsers &amp; desktop proctoring apps: <strong>Respondus LockDown Browser, Safe Exam Browser</strong> &amp; more</span></li>
+            <li><i class="ph-bold ph-check"></i> <span><strong>Everything in Basic</strong> &mdash; browser extension included</span></li>
+            <li><i class="ph-bold ph-check"></i> <span><strong>Desktop app</strong> &mdash; works alongside compatible desktop study apps</span></li>
             <li><i class="ph-bold ph-check"></i> VIP Discord Role &amp; Support</li>
           </ul>
           <button class="btn btn-primary btn-block btn-buy" onclick="openComplianceModal('pro')">
@@ -335,75 +393,11 @@
       </div>
 
       <p class="pricing-upgrade-note">
-        Bought Basic and need Pro? Open the <a href="manage.html">Manage</a> section, pay the difference, and keep the same expiry.
+        Bought Basic and later need the desktop app? Open the <a href="manage.html">Manage</a> section, pay the difference, and keep the same expiry.
       </p>
 
-      <div class="lifetime-band">
-        <div class="lifetime-band-text">
-          <span class="plan-badge founder-badge">Lifetime</span>
-          <p><strong>Prefer lifetime access?</strong> Lifetime Founder licences are arranged individually &mdash; message us on Discord and we&rsquo;ll set one up for you.</p>
-        </div>
-        <a class="btn btn-discord" href="https://discord.gg/fab9WUG39U" target="_blank" rel="noopener">
-          <i class="ph-bold ph-discord-logo"></i> Get Lifetime
-        </a>
-      </div>
-
       <div class="pricing-footer-guarantee">
-        <i class="ph-bold ph-shield-check"></i> Instant Automated Delivery &bull; Safe 256-Bit Encrypted Stripe Processing &bull; Single-Machine HWID Lock
-      </div>
-    </div>
-  </section>
-
-  <!-- Feature Grid Section -->
-  <section id="features" class="section section-dark">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Built for Speed, Stealth &amp; Deep Accuracy</h2>
-        <p class="section-desc">Everything you need to capture complex exams, homework diagrams, and scientific equations without breaking your workflow.</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="feature-card">
-          <div class="card-icon"><i class="ph-bold ph-cursor-click"></i></div>
-          <h3>Instant On-Screen Capture</h3>
-          <p>Grab any question straight from your active window and get an answer back in milliseconds — no window switching, no menus, no interruption to your workflow.</p>
-          <div class="card-tag">Instant Capture</div>
-        </div>
-
-        <div class="feature-card">
-          <div class="card-icon"><i class="ph-bold ph-images-square"></i></div>
-          <h3>Multi-Shot Diagram Queuing</h3>
-          <p>Every question gets its own screenshot allowance: up to 5 captures per question on Basic and Pro. The limit resets with each new question, so long exams are never capped. Send a prompt, chart, and multiple-choice options in one combined AI context window.</p>
-          <div class="card-tag">Up to 5 Per Question</div>
-        </div>
-
-        <div class="feature-card">
-          <div class="card-icon"><i class="ph-bold ph-ghost"></i></div>
-          <h3>Show Text Only &amp; HUD Opacity</h3>
-          <p>Drop background opacity down to 0% or enable "Show Text Only" so solutions float transparently over your desktop without detectable window borders.</p>
-          <div class="card-tag">0%–100% Transparency</div>
-        </div>
-
-        <div class="feature-card">
-          <div class="card-icon"><i class="ph-bold ph-cpu"></i></div>
-          <h3>Custom Engine &amp; BYOK</h3>
-          <p>Bring your own API key for Google Gemini, OpenAI GPT-4o, Anthropic Claude, OpenRouter, or Zhipu GLM. Inject custom system prompts and study notes.</p>
-          <div class="card-tag">Full Model Customization</div>
-        </div>
-
-        <div class="feature-card">
-          <div class="card-icon"><i class="ph-bold ph-arrows-clockwise"></i></div>
-          <h3>Upside-Down Math Inverter</h3>
-          <p>Graphics driver scaling causing inverted equations? Loki automatically flips affected mathematical formulas back into a clean, readable format.</p>
-          <div class="card-tag">Auto Math Correction</div>
-        </div>
-
-        <div class="feature-card">
-          <div class="card-icon"><i class="ph-bold ph-folder-star"></i></div>
-          <h3>HTML Session Archiving</h3>
-          <p>Every problem and solution is automatically archived into organized offline HTML review files stored locally on your machine.</p>
-          <div class="card-tag">Offline Study Portfolios</div>
-        </div>
+        <i class="ph-bold ph-shield-check"></i> Instant Automated Delivery &bull; Single-Machine HWID Lock
       </div>
     </div>
   </section>
@@ -413,24 +407,24 @@
     <div class="container">
       <div class="section-header">
         <span class="pill-label">Interactive Playground</span>
-        <h2 class="section-title">Test Drive the Loki HUD Interface</h2>
-        <p class="section-desc">Click the live sidebar controls, cycle answer details, adjust HUD opacity, and preview text-only modes right inside your browser.</p>
+        <h2 class="section-title">Preview the Loki Study Workspace</h2>
+        <p class="section-desc">Queue a screenshot of the sample question, solve it, switch between short and step-by-step answers, adjust the overlay, and preview Text-Only mode right inside your browser.</p>
       </div>
 
       <div class="sim-wrapper">
         <div class="sim-controls">
           <h4>Simulator Controls</h4>
           <div class="control-group">
-            <label>HUD Background Opacity (<span id="simOpacityVal">100%</span>)</label>
-            <input type="range" id="simOpacitySlider" min="10" max="100" value="100">
+            <label>Overlay Background Opacity (<span id="simOpacityVal">85%</span>)</label>
+            <input type="range" id="simOpacitySlider" min="10" max="100" value="85">
           </div>
 
           <div class="control-group">
             <label>Font / UI Scale</label>
-            <div class="btn-toggle-group">
-              <button class="toggle-btn" onclick="setSimScale('small')">Small</button>
-              <button class="toggle-btn active" onclick="setSimScale('medium')">Med</button>
-              <button class="toggle-btn" onclick="setSimScale('large')">Large</button>
+            <div class="btn-toggle-group" id="simScaleGroup">
+              <button class="toggle-btn" data-scale="small" onclick="setSimScale('small')">Small</button>
+              <button class="toggle-btn active" data-scale="medium" onclick="setSimScale('medium')">Med</button>
+              <button class="toggle-btn" data-scale="large" onclick="setSimScale('large')">Large</button>
             </div>
           </div>
 
@@ -443,12 +437,12 @@
           </div>
 
           <div class="control-group switch-group">
-            <label for="simTextOnlySwitch">Show Text Only Mode</label>
+            <label for="simTextOnlySwitch">Text-Only Mode</label>
             <input type="checkbox" id="simTextOnlySwitch" onchange="toggleSimTextOnly(this.checked)">
           </div>
 
           <div class="control-group switch-group">
-            <label for="simSidebarSwitch">Show Sidebar Action Bar</label>
+            <label for="simSidebarSwitch">Show Sidebar Controls</label>
             <input type="checkbox" id="simSidebarSwitch" checked onchange="toggleSimSidebar(this.checked)">
           </div>
 
@@ -461,26 +455,26 @@
         </div>
 
         <div class="sim-stage" id="simStage">
+          <div class="sim-environment" aria-hidden="true">
+            <div class="sim-question-paper">
+              <img src="assets/captures/transparent/hero-question-card.png" alt="" width="980" height="570" loading="lazy" decoding="async">
+            </div>
+          </div>
+
           <div class="loki-window" id="lokiWindow">
             <div class="loki-sidebar" id="lokiSidebar">
               <button class="loki-btn active-bolt" title="Send Request" onclick="simSolve()">
                 <i class="ph-fill ph-lightning"></i>
               </button>
-              <button class="loki-btn" title="Queue Screenshot" onclick="simQueueScreenshot()">
+              <button class="loki-btn" title="Queue Sample Screenshot" onclick="simQueueScreenshot()">
                 <i class="ph-bold ph-camera"></i>
                 <span class="badge" id="simQueueBadge" style="display:none;">0</span>
               </button>
-              <button class="loki-btn" title="Manual Input" onclick="simToggleInput()">
-                <i class="ph-bold ph-pencil-simple"></i>
-              </button>
-              <button class="loki-btn" title="Delete Screenshot" onclick="simDeleteScreenshot()">
+              <button class="loki-btn" title="Delete Queued Screenshot" onclick="simDeleteScreenshot()">
                 <i class="ph-bold ph-trash"></i>
               </button>
-              <button class="loki-btn" title="Rotate Images" onclick="simFlipEquation()">
+              <button class="loki-btn" title="Rotate Queued Screenshots" onclick="simFlipEquation()">
                 <i class="ph-bold ph-arrows-clockwise"></i>
-              </button>
-              <button class="loki-btn" title="Open Settings" onclick="simOpenSettings()">
-                <i class="ph-bold ph-gear"></i>
               </button>
             </div>
 
@@ -491,16 +485,16 @@
 
               <div class="loki-feed" id="lokiFeed">
                 <div class="feed-message" id="feedMsg">
-                  <p class="greeting-text">Hello! How can I assist you today? If you have a specific academic question, a math problem, or a writing assignment, queue a screenshot or send a request.</p>
+                  <p class="greeting-text">Sample question loaded. Queue a screenshot with the camera, then press the bolt to see a worked answer.</p>
                 </div>
               </div>
 
-              <div class="loki-input-area" id="lokiInputArea" style="display: none;">
-                <span class="input-label">User Input:</span>
-                <div class="input-row">
-                  <input type="text" id="simTextInput" placeholder="Type clarification, equation or question..." />
-                  <button class="btn-send-mini" onclick="simSendText()"><i class="ph-bold ph-paper-plane-right"></i></button>
+              <div class="loki-capture-tray" id="simCaptureTray" hidden>
+                <div class="loki-capture-head">
+                  <span>Queued screenshots</span>
+                  <span id="simCaptureCount">0/5</span>
                 </div>
+                <div class="loki-capture-list" id="simCaptureList"></div>
               </div>
             </div>
           </div>
@@ -515,7 +509,7 @@
       <div class="section-header">
         <span class="pill-label">FAQ</span>
         <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-desc">The quick answers before you get started. Still stuck on something? Our team is one message away on Discord.</p>
+        <p class="section-desc">The quick answers before you get started.<span class="discord-cta-hidden"> Still stuck on something? Our team is one message away on Discord.</span></p>
       </div>
 
       <div class="faq-list">
@@ -525,7 +519,7 @@
             <i class="ph-bold ph-caret-down"></i>
           </summary>
           <div class="faq-answer">
-            <p><strong>No &mdash; the screenshot allowance is per question, not per plan.</strong> A 30-question exam is 30 separate questions, and each question can include up to 5 screenshots on Basic or Pro. Sending a question uses your AI query balance; it never uses up a plan-wide pool of screenshots.</p>
+            <p><strong>No &mdash; the screenshot allowance is per question, not per plan.</strong> A 30-question problem set is 30 separate questions, and each question can include up to 5 screenshots on Basic or Pro. Sending a question uses your AI query balance; it never uses up a plan-wide pool of screenshots.</p>
           </div>
         </details>
 
@@ -541,11 +535,11 @@
 
         <details class="faq-item">
           <summary>
-            <span>Is Loki really invisible on screen shares and recordings?</span>
+            <span>Does Loki save my sessions for review?</span>
             <i class="ph-bold ph-caret-down"></i>
           </summary>
           <div class="faq-answer">
-            <p>Yes. Loki uses hardware-level window exclusion, so the overlay renders on your display only. It is excluded from screen capture, screen sharing, Zoom, Teams, Discord streams, OBS, and capture cards.</p>
+            <p>Yes. Every solved question is archived as a local HTML review page on your computer, with the question, captures, and explanation kept together. You can reopen past sessions and reread the method whenever you need it.</p>
           </div>
         </details>
 
@@ -555,7 +549,7 @@
             <i class="ph-bold ph-caret-down"></i>
           </summary>
           <div class="faq-answer">
-            <p>Loki is BYOK (Bring Your Own Key). You connect your own key from OpenAI, Google Gemini, Anthropic Claude, or OpenRouter, which keeps costs transparent and lets you pick the model that fits your subject and budget.</p>
+            <p><strong>No.</strong> Loki includes built-in AI access, so no key is needed. BYOK (Bring Your Own Key) is optional: if you want to use a specific model from OpenAI, Google Gemini, Anthropic Claude, or OpenRouter, or manage your own AI usage, you can connect your own key.</p>
           </div>
         </details>
 
@@ -575,7 +569,7 @@
             <i class="ph-bold ph-caret-down"></i>
           </summary>
           <div class="faq-answer">
-            <p><strong>No.</strong> Loki does not work inside secure, lock-down, or proctored browsers and is not permitted on official standardized testing platforms such as Bluebook, the Digital SAT, PSAT, AP Exams, ACT, GRE, MCAT, or LSAT. Always follow the rules of the platform you are using.</p>
+            <p><strong>No.</strong> Loki is built for homework and study and is not permitted in proctored, secure, or closed-book exams or on official standardized testing platforms such as Bluebook, the Digital SAT, PSAT, AP Exams, ACT, GRE, MCAT, or LSAT. Always follow the rules of the platform you are using.</p>
           </div>
         </details>
 
@@ -585,7 +579,7 @@
             <i class="ph-bold ph-caret-down"></i>
           </summary>
           <div class="faq-answer">
-            <p>Basic and Pro are 30-day one-time purchases. When the term ends, buy another 30 days from the pricing section; nothing auto-renews. Lifetime Founder licences are arranged individually on Discord and never expire. Either way, every session you have already archived stays saved locally on your machine.</p>
+            <p>Basic and Pro are 30-day one-time purchases. When the term ends, buy another 30 days from the pricing section; nothing auto-renews. Every session you have already archived stays saved locally on your machine.</p>
           </div>
         </details>
 
@@ -600,8 +594,9 @@
         </details>
       </div>
 
+      <!-- Discord CTAs are hidden for now with .discord-cta-hidden. Remove that class to re-enable them. -->
       <div class="faq-cta">
-        <a href="https://discord.gg/fab9WUG39U" target="_blank" rel="noopener" class="btn btn-discord">
+        <a href="https://discord.gg/fab9WUG39U" target="_blank" rel="noopener" class="btn btn-discord discord-cta-hidden">
           <i class="ph-bold ph-discord-logo"></i> Still have questions? Ask in Discord
         </a>
       </div>
@@ -616,31 +611,30 @@
           <div class="brand-icon"><i class="ph-fill ph-lightning"></i></div>
           <span class="brand-name">LOKI</span>
         </div>
-        <p>The ultra-lightweight, customizable desktop AI HUD designed for high-performance learning and immediate precision.</p>
+        <p>A lightweight desktop AI study companion built for clear explanations, saved sessions, and deeper understanding.</p>
       </div>
 
       <div class="footer-links-group">
         <h4>Navigation</h4>
-        <a href="#stealth-demo">Stealth Proof</a>
-        <a href="#pricing">Pricing</a>
         <a href="#features">Features</a>
-        <a href="#vouches">Vouches</a>
-        <a href="#simulator">Live Simulator</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#simulator">Interactive Preview</a>
+        <a href="#faq">FAQ</a>
       </div>
 
       <div class="footer-links-group">
         <h4>Resources</h4>
-        <a href="status.html"><span class="nav-status-dot"></span> Live Service Status</a>
         <a href="manage.html"><i class="ph-bold ph-key"></i> Manage License</a>
-        <a href="https://discord.gg/fab9WUG39U" target="_blank">Discord Ticket Help</a>
-        <a href="https://discord.gg/fab9WUG39U" target="_blank">Join Community</a>
+        <!-- Discord CTAs are hidden for now with .discord-cta-hidden. Remove that class to re-enable them. -->
+        <a href="https://discord.gg/fab9WUG39U" target="_blank" class="discord-cta-hidden">Discord Ticket Help</a>
+        <a href="https://discord.gg/fab9WUG39U" target="_blank" class="discord-cta-hidden">Join Community</a>
         <a href="affiliate.html" style="color: var(--accent-gold);"><i class="ph-bold ph-handshake"></i> Affiliate Program</a>
       </div>
     </div>
     <div class="footer-bottom">
       <div class="container footer-bottom-flex">
         <p>&copy; 2026 Loki HUD Systems. All rights reserved.</p>
-        <p class="offline-tag"><i class="ph-bold ph-shield-check"></i> Hardware-level stealth &bull; Windows 11 &amp; macOS Universal</p>
+        <p class="offline-tag"><i class="ph-bold ph-shield-check"></i> Built for studying, not shortcutting &bull; Windows 11 &amp; macOS Universal</p>
       </div>
     </div>
   </footer>
@@ -661,10 +655,10 @@
         <p class="tos-intro">Welcome to Loki. By continuing you agree to the terms below. Loki is a fast, private study companion &mdash; please read what is and isn't supported before you purchase.</p>
 
         <h4>1. Acceptable Use</h4>
-        <p>Loki is a desktop study and productivity companion intended for personal learning, homework practice, tutoring, and research. You are responsible for how you use the software and for following the rules of any platform you use it with.</p>
+        <p>Loki is a desktop study and productivity companion intended for personal learning, homework practice, tutoring, and research. Use it in line with your school&rsquo;s or platform&rsquo;s academic-integrity rules. You are responsible for how you use the software and for following the rules of any platform you use it with.</p>
 
         <h4>2. Prohibited Environments &amp; Standardized Testing</h4>
-        <p>Loki does <strong>not</strong> operate inside secure, lock-down, or proctored browsers and is <strong>not permitted</strong> on official standardized testing platforms. This includes, but is not limited to:</p>
+        <p>Loki is <strong>not permitted</strong> in proctored, secure, or closed-book examinations or on official standardized testing platforms. This includes, but is not limited to:</p>
         <ul class="tos-list">
           <li>College Board platforms &mdash; Bluebook, Digital SAT, PSAT, AP Classroom, and AP Exams.</li>
           <li>Standardized admissions and licensing tests &mdash; ACT, GRE, MCAT, LSAT, and civil service exams.</li>
@@ -699,17 +693,6 @@
           <i class="ph-bold ph-arrow-right"></i> Continue to Checkout
         </button>
       </div>
-    </div>
-  </div>
-
-  <!-- Full-size vouch reader -->
-  <div class="vouch-lightbox" id="vouchLightbox" hidden role="dialog" aria-modal="true" aria-label="Customer review">
-    <span class="vouch-lightbox-tip">Swipe to pan &bull; Pinch to zoom</span>
-    <button class="vouch-lightbox-close" id="vouchLightboxClose" type="button" aria-label="Close review"><i class="ph-bold ph-x"></i></button>
-    <button class="vouch-lightbox-nav prev" id="vouchLightboxPrev" type="button" aria-label="Previous review"><i class="ph-bold ph-caret-left"></i></button>
-    <button class="vouch-lightbox-nav next" id="vouchLightboxNext" type="button" aria-label="Next review"><i class="ph-bold ph-caret-right"></i></button>
-    <div class="vouch-lightbox-scroll" id="vouchLightboxScroll">
-      <img id="vouchLightboxImg" src="" alt="Loki customer review">
     </div>
   </div>
 
@@ -908,7 +891,7 @@
       });
     });
 
-    // Stripe Checkout Execution
+    // Checkout execution
     async function confirmPurchase() {
       if (!pendingCheckoutDuration) return;
 
@@ -918,7 +901,7 @@
 
       const agreeBtn = document.getElementById('modalAgreeBtn');
       agreeBtn.disabled = true;
-      agreeBtn.innerHTML = '<i class="ph-bold ph-spinner ph-spin"></i> Directing to Stripe...';
+      agreeBtn.innerHTML = '<i class="ph-bold ph-spinner ph-spin"></i> Opening checkout...';
 
       // Map duration + platform to backend PRODUCTS key
       const planKey = (selectedPlatform === 'mac') 
@@ -952,386 +935,269 @@
       }
     }
 
-    // ── Stealth showcase: draggable vertical wipe divider ──
-    function initStealthWipe() {
-      const stage = document.getElementById('stealthStage');
-      const divider = document.getElementById('stealthDivider');
-      const hudLayer = document.getElementById('stealthHudLayer');
-      if (!stage || !divider || !hudLayer) return;
-
-      let dragging = false;
-      let pending = false;
-      let startX = 0;
-      let startY = 0;
-
-      function setWipe(percent) {
-        const p = Math.max(0, Math.min(100, percent));
-        divider.style.left = p + '%';
-        // HUD stays visible to the right of the line; the left side shows the raw capture
-        hudLayer.style.clipPath = `inset(0 0 0 ${p}%)`;
-        divider.setAttribute('aria-valuenow', Math.round(p));
-      }
-
-      function positionFromX(clientX) {
-        const rect = stage.getBoundingClientRect();
-        if (!rect.width) return 50;
-        return ((clientX - rect.left) / rect.width) * 100;
-      }
-
-      function beginDrag(e) {
-        dragging = true;
-        pending = false;
-        stage.classList.add('is-dragging');
-        if (e.pointerType === 'mouse') {
-          try { stage.setPointerCapture(e.pointerId); } catch (err) {}
-        }
-      }
-
-      function onDown(e) {
-        startX = e.clientX;
-        startY = e.clientY;
-        pending = true;
-        // Mouse users get an instant jump; touch users keep the page scrollable
-        // until the gesture is clearly horizontal.
-        if (e.pointerType === 'mouse') {
-          beginDrag(e);
-          setWipe(positionFromX(e.clientX));
-        }
-      }
-      function onMove(e) {
-        if (pending && !dragging) {
-          const dx = Math.abs(e.clientX - startX);
-          const dy = Math.abs(e.clientY - startY);
-          if (dy > 12 && dy > dx) { pending = false; return; } // vertical scroll wins
-          if (dx < 8) return;                                   // small deadzone
-          beginDrag(e);
-        }
-        if (!dragging) return;
-        setWipe(positionFromX(e.clientX));
-      }
-      function onUp() {
-        pending = false;
-        if (!dragging) return;
-        dragging = false;
-        stage.classList.remove('is-dragging');
-      }
-
-      stage.addEventListener('pointerdown', onDown);
-      stage.addEventListener('pointermove', onMove);
-      window.addEventListener('pointerup', onUp);
-      window.addEventListener('pointercancel', onUp);
-
-      // Keyboard accessibility on the divider handle
-      divider.addEventListener('keydown', (e) => {
-        const current = parseFloat(divider.style.left) || 50;
-        if (e.key === 'ArrowLeft') { setWipe(current - 4); e.preventDefault(); }
-        if (e.key === 'ArrowRight') { setWipe(current + 4); e.preventDefault(); }
-      });
-
-      setWipe(50);
-    }
-    initStealthWipe();
-
-    // ── Vouches: auto-advancing single-image review carousel ──
-    function initVouchCarousel() {
-      const viewport = document.getElementById('vouchViewport');
-      const track = document.getElementById('vouchTrack');
-      if (!viewport || !track) return;
-
-      const slides = Array.from(track.querySelectorAll('.vouch-slide'));
-      const total = slides.length;
-      if (!total) return;
-
-      const INTERVAL = 3400;
-      let index = 0;
-      let timer = null;
-
-      const isNarrow = () => window.innerWidth <= 820;
-
-      function fitHeight() {
-        // Phones get a calmer box; desktop keeps the roomier one
-        const maxH = isNarrow()
-          ? Math.min(window.innerHeight * 0.52, 380)
-          : Math.min(window.innerHeight * 0.72, 620);
-        const minH = isNarrow() ? 168 : 90;
-        const slide = slides[index];
-        let h = maxH;
-        if (slide && slide.naturalWidth) {
-          h = (viewport.clientWidth / slide.naturalWidth) * slide.naturalHeight;
-        }
-        viewport.style.height = Math.max(minH, Math.min(h, maxH)) + 'px';
-      }
-
-      function show(next) {
-        index = (next + total) % total;
-        slides.forEach((s, i) => s.classList.toggle('active', i === index));
-        fitHeight();
-        syncLightbox();
-      }
-
-      function start() {
-        stop();
-        if (lb && !lb.hidden) return; // never advance behind the open reader
-        timer = setInterval(() => show(index + 1), INTERVAL);
-      }
-      function stop() {
-        if (timer) { clearInterval(timer); timer = null; }
-      }
-
-      // ── Full-size reader: tap / click a vouch to read it at full resolution ──
-      const lb = document.getElementById('vouchLightbox');
-      const lbImg = document.getElementById('vouchLightboxImg');
-      const lbScroll = document.getElementById('vouchLightboxScroll');
-
-      function syncLightbox() {
-        if (!lb || lb.hidden || !lbImg) return;
-        const src = slides[index].currentSrc || slides[index].src;
-        if (lbImg.getAttribute('src') !== src) {
-          lbImg.setAttribute('src', src);
-          lbScroll.scrollTop = 0;
-          lbScroll.scrollLeft = 0;
-        }
-      }
-
-      if (lb && lbImg && lbScroll) {
-        const openLightbox = () => {
-          lbImg.setAttribute('src', slides[index].currentSrc || slides[index].src);
-          lb.hidden = false;
-          document.documentElement.classList.add('lb-open');
-          lbScroll.scrollTop = 0;
-          lbScroll.scrollLeft = 0;
-          stop();
-          const closeBtn = document.getElementById('vouchLightboxClose');
-          if (closeBtn) closeBtn.focus();
-        };
-        const closeLightbox = () => {
-          lb.hidden = true;
-          lbImg.removeAttribute('src');
-          document.documentElement.classList.remove('lb-open');
-          start();
-        };
-
-        viewport.addEventListener('click', openLightbox);
-        viewport.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(); }
-        });
-        document.getElementById('vouchLightboxClose').addEventListener('click', closeLightbox);
-        document.getElementById('vouchLightboxPrev').addEventListener('click', (e) => { e.stopPropagation(); show(index - 1); });
-        document.getElementById('vouchLightboxNext').addEventListener('click', (e) => { e.stopPropagation(); show(index + 1); });
-        lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbScroll) closeLightbox(); });
-        document.addEventListener('keydown', (e) => {
-          if (lb.hidden) return;
-          if (e.key === 'Escape') closeLightbox();
-          else if (e.key === 'ArrowRight') show(index + 1);
-          else if (e.key === 'ArrowLeft') show(index - 1);
-        });
-      }
-
-      // Re-fit once the active image reports its natural size
-      slides.forEach((s, i) => {
-        if (!s.complete) {
-          s.addEventListener('load', () => { if (i === index) fitHeight(); }, { once: true });
-        }
-      });
-
-      // Pause while hovering / touching, and when the tab is hidden
-      viewport.addEventListener('mouseenter', stop);
-      viewport.addEventListener('mouseleave', start);
-      viewport.addEventListener('touchstart', stop, { passive: true });
-      viewport.addEventListener('touchend', start, { passive: true });
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) { stop(); } else { start(); }
-      });
-
-      window.addEventListener('resize', fitHeight);
-
-      show(0);
-      start();
-    }
-    initVouchCarousel();
-
     // Simulator Logic
-    // Demo mirrors the current 5-capture queue cap.
+    // Demo mirrors the current 5-capture queue cap and the sample question.
     const SIM_QUEUE_LIMIT = 5;
-    let queueCount = 0;
+    const SIM_DEFAULT_OPACITY = 85;
+    const SIM_BLACK_TEXT_OPACITY = 50;
+    const SIM_GREETING = 'Sample question loaded. Queue a screenshot with the camera, then press the bolt to see a worked answer.';
     let isFlipped = false;
     let isShortMode = false;
     let isTextOnly = false;
+    let currentTextColor = 'white';
+    let savedWhiteOpacity = null;
+    let answerVisible = false;
+    let preTextOnlyColor = 'white';
+    let preTextOnlySidebar = true;
+    let solveRequest = 0;
 
     function setSimScale(scale) {
       const feed = document.getElementById('lokiFeed');
       feed.classList.remove('scale-small', 'scale-medium', 'scale-large');
       feed.classList.add('scale-' + scale);
-      document.querySelectorAll('.btn-toggle-group .toggle-btn').forEach(btn => {
-        if(btn.innerText.toLowerCase().includes(scale.substring(0,3))) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
+      document.querySelectorAll('#simScaleGroup .toggle-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.scale === scale);
       });
     }
 
-    function setSimTextColor(color) {
+    function setSimTextColor(color, adjustOpacity = true) {
+      currentTextColor = color;
       const body = document.getElementById('lokiBody');
       const whiteBtn = document.getElementById('textColorWhiteBtn');
       const blackBtn = document.getElementById('textColorBlackBtn');
-      if (color === 'black') {
-        body.style.color = '#0f172a';
-        whiteBtn.classList.remove('active');
-        blackBtn.classList.add('active');
-      } else {
-        body.style.color = '#ffffff';
-        whiteBtn.classList.add('active');
-        blackBtn.classList.remove('active');
+      const isBlack = color === 'black';
+      body.style.color = isBlack ? '#0f172a' : '#ffffff';
+      whiteBtn.classList.toggle('active', !isBlack);
+      blackBtn.classList.toggle('active', isBlack);
+      lokiWindow.classList.toggle('sim-black-text', isBlack);
+
+      if (adjustOpacity) {
+        if (isBlack) {
+          if (savedWhiteOpacity === null) savedWhiteOpacity = opacitySlider.value;
+          if (Number(opacitySlider.value) > SIM_BLACK_TEXT_OPACITY) {
+            opacitySlider.value = SIM_BLACK_TEXT_OPACITY;
+            opacityVal.innerText = SIM_BLACK_TEXT_OPACITY + '%';
+          }
+        } else if (savedWhiteOpacity !== null) {
+          opacitySlider.value = savedWhiteOpacity;
+          opacityVal.innerText = savedWhiteOpacity + '%';
+          savedWhiteOpacity = null;
+        }
       }
+      applySimWindowBackground();
     }
 
     const opacitySlider = document.getElementById('simOpacitySlider');
     const opacityVal = document.getElementById('simOpacityVal');
     const lokiWindow = document.getElementById('lokiWindow');
 
+    function applySimWindowBackground() {
+      if (!lokiWindow) return;
+      if (isTextOnly) {
+        lokiWindow.style.backgroundColor = 'transparent';
+        return;
+      }
+      lokiWindow.style.backgroundColor = `rgba(18, 24, 38, ${Number(opacitySlider.value) / 100})`;
+    }
+
     if (opacitySlider) {
       opacitySlider.addEventListener('input', (e) => {
-        const val = e.target.value;
-        opacityVal.innerText = val + '%';
-        if (!isTextOnly) {
-          lokiWindow.style.backgroundColor = `rgba(18, 24, 38, ${val / 100})`;
-        }
+        opacityVal.innerText = e.target.value + '%';
+        applySimWindowBackground();
       });
     }
 
     function toggleSimTextOnly(checked) {
       isTextOnly = checked;
+      const sidebarSwitch = document.getElementById('simSidebarSwitch');
+      const whiteBtn = document.getElementById('textColorWhiteBtn');
+      const blackBtn = document.getElementById('textColorBlackBtn');
+      const sidebar = document.getElementById('lokiSidebar');
+
       if (checked) {
+        preTextOnlyColor = currentTextColor;
+        preTextOnlySidebar = sidebarSwitch.checked;
         lokiWindow.classList.add('text-only-mode');
-        document.getElementById('simStage').classList.add('light-pattern');
+        setSimTextColor('black', false);
+        whiteBtn.disabled = true;
+        blackBtn.disabled = true;
+        opacitySlider.disabled = true;
+        sidebarSwitch.checked = false;
+        sidebarSwitch.disabled = true;
+        sidebar.style.display = 'none';
       } else {
         lokiWindow.classList.remove('text-only-mode');
-        document.getElementById('simStage').classList.remove('light-pattern');
-        const val = opacitySlider.value;
-        lokiWindow.style.backgroundColor = `rgba(18, 24, 38, ${val / 100})`;
+        setSimTextColor(preTextOnlyColor, false);
+        whiteBtn.disabled = false;
+        blackBtn.disabled = false;
+        opacitySlider.disabled = false;
+        sidebarSwitch.disabled = false;
+        sidebarSwitch.checked = preTextOnlySidebar;
+        sidebar.style.display = preTextOnlySidebar ? 'flex' : 'none';
       }
+      applySimWindowBackground();
     }
 
     function toggleSimSidebar(checked) {
+      if (isTextOnly) return;
       document.getElementById('lokiSidebar').style.display = checked ? 'flex' : 'none';
     }
 
     function toggleSimAnswerMode(checked) {
       isShortMode = checked;
+      if (answerVisible) renderSolution();
+    }
+
+    function getCaptureList() {
+      return document.getElementById('simCaptureList');
+    }
+
+    function syncCaptureTray() {
+      const list = getCaptureList();
+      const tray = document.getElementById('simCaptureTray');
+      const badge = document.getElementById('simQueueBadge');
+      if (!list || !tray || !badge) return;
+      const count = list.children.length;
+      badge.textContent = count;
+      badge.style.display = count ? 'block' : 'none';
+      document.getElementById('simCaptureCount').textContent = `${count}/${SIM_QUEUE_LIMIT}`;
+      tray.hidden = count === 0;
+    }
+
+    function clearQueuedScreenshots() {
+      const list = getCaptureList();
+      if (!list) return;
+      list.innerHTML = '';
+      list.classList.remove('is-rotated');
+      isFlipped = false;
+      syncCaptureTray();
     }
 
     function simQueueScreenshot() {
-      if (queueCount < SIM_QUEUE_LIMIT) {
-        queueCount++;
-        const badge = document.getElementById('simQueueBadge');
-        badge.style.display = 'block';
-        badge.innerText = queueCount;
-        renderMessage(`📸 Screenshot staged! Queued for this question: <strong>${queueCount}/${SIM_QUEUE_LIMIT}</strong>. Press ⚡ to solve.`);
-      } else {
-        renderMessage(`⚠️ Per-question limit reached (${SIM_QUEUE_LIMIT}/${SIM_QUEUE_LIMIT}). Press ⚡ to solve, then the next question starts a fresh queue.`);
+      const list = getCaptureList();
+      if (!list) return;
+      if (list.children.length >= SIM_QUEUE_LIMIT) {
+        renderMessage(`⚠️ Per-question limit reached (${SIM_QUEUE_LIMIT}/${SIM_QUEUE_LIMIT}). Press the bolt to solve, then the next question starts a fresh queue.`);
+        return;
       }
+      const thumb = document.createElement('img');
+      thumb.src = 'assets/captures/transparent/hero-question-card.png';
+      thumb.alt = 'Queued screenshot of the sample calculus question';
+      thumb.width = 980;
+      thumb.height = 570;
+      thumb.className = 'loki-capture-thumb';
+      thumb.loading = 'lazy';
+      thumb.decoding = 'async';
+      list.appendChild(thumb);
+      syncCaptureTray();
+      renderMessage(`📸 Screenshot queued (${list.children.length}/${SIM_QUEUE_LIMIT}). Press the bolt to solve.`);
     }
 
     function simDeleteScreenshot() {
-      const badge = document.getElementById('simQueueBadge');
-      if (queueCount > 0) {
-        queueCount--;
-        if (queueCount === 0) badge.style.display = 'none';
-        else badge.innerText = queueCount;
-        renderMessage(`🗑️ Last screenshot removed. Remaining: <strong>${queueCount}</strong>.`);
-      } else {
-        renderMessage(`ℹ️ Queue is currently empty.`);
+      const list = getCaptureList();
+      if (!list) return;
+      if (!list.children.length) {
+        renderMessage('ℹ️ Queue is currently empty.');
+        return;
       }
-    }
-
-    function simToggleInput() {
-      const area = document.getElementById('lokiInputArea');
-      area.style.display = area.style.display === 'none' ? 'block' : 'none';
-      if (area.style.display === 'block') document.getElementById('simTextInput').focus();
-    }
-
-    function simSendText() {
-      const input = document.getElementById('simTextInput');
-      if (input.value.trim() !== "") {
-        simSolve(input.value);
-        input.value = "";
+      list.lastElementChild.remove();
+      if (!list.children.length) {
+        isFlipped = false;
+        list.classList.remove('is-rotated');
       }
+      syncCaptureTray();
+      renderMessage(`🗑️ Last screenshot removed. Remaining: <strong>${list.children.length}</strong>.`);
     }
 
     function simFlipEquation() {
-      isFlipped = !isFlipped;
-      const feed = document.getElementById('lokiFeed');
-      if (isFlipped) {
-        feed.classList.add('flipped-math');
-        renderMessage(`🔄 Equations rotated vertically (math correction applied).`);
-      } else {
-        feed.classList.remove('flipped-math');
-        renderMessage(`🔄 Equations reverted to normal orientation.`);
+      const list = getCaptureList();
+      if (!list) return;
+      if (!list.children.length) {
+        renderMessage('Queue a screenshot first, then rotate it.');
+        return;
       }
+      isFlipped = !isFlipped;
+      list.classList.toggle('is-rotated', isFlipped);
+      renderMessage(isFlipped ? '🔄 Queued screenshots rotated 180°.' : '🔄 Queued screenshots restored upright.');
     }
 
-    function simOpenSettings() {
-      renderMessage(`⚙️ <strong>System Configuration Opened</strong>: Corner-grip resize unlocked!`);
-    }
-
-    function simSolve(customText = null) {
+    function renderSolution() {
       const feed = document.getElementById('feedMsg');
+      if (!feed) return;
+      if (isShortMode) {
+        feed.innerHTML = '<div class="short-answer">A</div>';
+        return;
+      }
+      feed.innerHTML = `
+        <div class="solution-box">
+          <span class="sol-badge">Step-by-Step Solution</span>
+          <h4><strong>Differentiate:</strong> f(x) = 3x<sup>4</sup> &minus; 5x<sup>2</sup> + 2x &minus; 7</h4>
+          <ol class="sol-steps">
+            <li><strong>Power rule:</strong> d/dx (x<sup>n</sup>) = nx<sup>n&minus;1</sup></li>
+            <li><strong>3x<sup>4</sup> &rarr; 12x<sup>3</sup></strong></li>
+            <li><strong>&minus;5x<sup>2</sup> &rarr; &minus;10x</strong></li>
+            <li><strong>2x &rarr; 2</strong> and <strong>&minus;7 &rarr; 0</strong></li>
+            <li><strong>Result:</strong> f&prime;(x) = 12x<sup>3</sup> &minus; 10x + 2 &mdash; <strong>Option A</strong>.</li>
+          </ol>
+        </div>
+      `;
+    }
+
+    function simSolve() {
+      const feed = document.getElementById('feedMsg');
+      if (!feed) return;
+      answerVisible = false;
       feed.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span> Reasoning...</div>`;
-
+      const requestId = ++solveRequest;
       setTimeout(() => {
-        queueCount = 0;
-        document.getElementById('simQueueBadge').style.display = 'none';
-
-        if (isShortMode) {
-          feed.innerHTML = `
-            <div class="solution-box">
-              <span class="sol-badge">Direct Answer</span>
-              <h4><strong>Answer: Option B</strong></h4>
-              <p>e<sup>x<sup>3</sup></sup> + C is correct.</p>
-            </div>
-          `;
-        } else {
-          feed.innerHTML = `
-            <div class="solution-box">
-              <span class="sol-badge">Comprehensive Step-by-Step Proof</span>
-              <h4><strong>Integral:</strong> &int; (3x² &middot; e^(x³)) dx</h4>
-              <ol class="sol-steps">
-                <li><strong>Substitution:</strong> Let u = x³ &rArr; du = 3x² dx</li>
-                <li><strong>Transform:</strong> &int; e^u du</li>
-                <li><strong>Integrate:</strong> e^u + C</li>
-                <li><strong>Back-Substitute:</strong> e^(x³) + C</li>
-                <li><strong>Conclusion:</strong> Matches <strong>Option B</strong> exactly.</li>
-              </ol>
-            </div>
-          `;
-        }
+        if (requestId !== solveRequest) return;
+        clearQueuedScreenshots();
+        answerVisible = true;
+        renderSolution();
       }, 600);
     }
 
     function renderMessage(html) {
+      answerVisible = false;
       document.getElementById('feedMsg').innerHTML = `<p>${html}</p>`;
     }
 
     function resetSimulator() {
-      queueCount = 0;
       isFlipped = false;
       isShortMode = false;
       isTextOnly = false;
-      document.getElementById('simQueueBadge').style.display = 'none';
-      document.getElementById('simOpacitySlider').value = 100;
-      document.getElementById('simOpacityVal').innerText = '100%';
-      document.getElementById('simTextOnlySwitch').checked = false;
-      document.getElementById('simSidebarSwitch').checked = true;
-      document.getElementById('simShortAnswerSwitch').checked = false;
-      document.getElementById('lokiWindow').classList.remove('text-only-mode');
-      document.getElementById('simStage').classList.remove('light-pattern');
-      document.getElementById('lokiSidebar').style.display = 'flex';
-      document.getElementById('lokiInputArea').style.display = 'none';
-      setSimTextColor('white');
+      answerVisible = false;
+      currentTextColor = 'white';
+      savedWhiteOpacity = null;
+      solveRequest++;
+
+      clearQueuedScreenshots();
+      const sidebarSwitch = document.getElementById('simSidebarSwitch');
+      const textOnlySwitch = document.getElementById('simTextOnlySwitch');
+      const shortAnswerSwitch = document.getElementById('simShortAnswerSwitch');
+      const whiteBtn = document.getElementById('textColorWhiteBtn');
+      const blackBtn = document.getElementById('textColorBlackBtn');
+      const sidebar = document.getElementById('lokiSidebar');
+
+      lokiWindow.classList.remove('text-only-mode');
+      sidebar.style.display = 'flex';
+      sidebarSwitch.checked = true;
+      sidebarSwitch.disabled = false;
+      textOnlySwitch.checked = false;
+      shortAnswerSwitch.checked = false;
+      opacitySlider.value = SIM_DEFAULT_OPACITY;
+      opacitySlider.disabled = false;
+      opacityVal.innerText = SIM_DEFAULT_OPACITY + '%';
+      whiteBtn.disabled = false;
+      blackBtn.disabled = false;
+      setSimTextColor('white', false);
       setSimScale('medium');
-      renderMessage(`Hello! How can I assist you today? If you have a specific academic question, a math problem, or a writing assignment, queue a screenshot or send a request.`);
+      applySimWindowBackground();
+      renderMessage(SIM_GREETING);
     }
+
+    syncCaptureTray();
+    applySimWindowBackground();
 
     // Animated live stats count-up
     (function initStatsBand() {
@@ -1371,8 +1237,47 @@
     loadLivePricing();
   </script>
 
+  <script>
+    (function initFeaturePanel() {
+      const tabs = Array.from(document.querySelectorAll('.feature-tab'));
+      const panes = Array.from(document.querySelectorAll('.feature-pane'));
+      if (!tabs.length || !panes.length) return;
+
+      function activateFeature(feature) {
+        tabs.forEach((tab) => {
+          const active = tab.dataset.feature === feature;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.tabIndex = active ? 0 : -1;
+        });
+        panes.forEach((pane) => {
+          const active = pane.dataset.feature === feature;
+          pane.classList.toggle('is-active', active);
+          pane.hidden = !active;
+        });
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateFeature(tab.dataset.feature));
+        tab.addEventListener('keydown', (event) => {
+          const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'];
+          if (!keys.includes(event.key)) return;
+          event.preventDefault();
+          let nextIndex = index;
+          if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = tabs.length - 1;
+          else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % tabs.length;
+          else nextIndex = (index - 1 + tabs.length) % tabs.length;
+          const next = tabs[nextIndex];
+          activateFeature(next.dataset.feature);
+          next.focus();
+        });
+      });
+    })();
+  </script>
+
   <div id="shotHelpPopover" class="shot-help-pop" role="tooltip" hidden>
-    <strong>Per question, not per plan.</strong> A 30-question exam is 30 separate questions &mdash; each one can include up to 5 screenshots on Basic or Pro. Your AI query count is the only plan-wide limit.
+    <strong>Per question, not per plan.</strong> A 30-question problem set is 30 separate questions &mdash; each one can include up to 5 screenshots on Basic or Pro. Your AI query count is the only plan-wide limit.
   </div>
 </body>
 </html>

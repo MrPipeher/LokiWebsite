@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>Affiliate & Reseller Partner Portal — Loki HUD</title>
   <meta name="description" content="Join the Loki HUD Reseller & Affiliate Program. Earn generous commissions on every sale." />
 
@@ -12,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-  <link rel="stylesheet" href="style.css?v=20261116c" />
+  <link rel="stylesheet" href="style.css?v=20261214ad" />
 
   <style>
     .portal-section {
@@ -40,6 +43,7 @@
     }
     .p-tab {
       flex: 1;
+      min-height: 44px;
       padding: 10px 16px;
       border-radius: var(--radius-sm);
       background: transparent;
@@ -196,16 +200,75 @@
     @media (max-width: 860px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
     }
+    @media (max-width: 900px) {
+      .brand { min-height: 44px; }
+      .nav-cta .btn { min-height: 44px; }
+      .btn-sm { min-height: 44px; }
+    }
     @media (max-width: 560px) {
+      .portal-section { padding: 36px 0 72px; }
       .portal-card { padding: 24px 18px; }
-      .portal-tabs { gap: 6px; }
-      .p-tab { min-width: 0; padding: 10px 8px; font-size: 0.85rem; gap: 6px; }
-      .ref-link-box { padding: 18px; }
+      .portal-tabs { gap: 6px; flex-wrap: wrap; }
+      .p-tab {
+        flex: 1 1 145px;
+        min-width: 0;
+        min-height: 44px;
+        padding: 10px 8px;
+        font-size: 0.8rem;
+        gap: 5px;
+        white-space: nowrap;
+      }
+      #dashWelcome { font-size: 1.5rem !important; line-height: 1.2; }
+      .dash-actions-bar > div { flex-wrap: wrap; width: 100%; }
+      .dash-actions-bar .btn { flex: 1 1 150px; min-height: 44px; }
+      .ref-link-box { padding: 16px; }
+      .ref-link-box .btn { width: 100%; min-height: 44px; }
       .ref-link-text { font-size: 0.92rem; }
-      .sales-table-card { padding: 16px; }
-      .portal-table th, .portal-table td { padding: 10px 10px; }
+      .sales-table-card { padding: 16px; overflow-x: visible; }
+      .sales-table-card > div { overflow-x: visible !important; }
+
+      /* Turn the five-column sales table into readable stacked rows on phones. */
+      .portal-table,
+      .portal-table tbody,
+      .portal-table tr,
+      .portal-table td { display: block; width: 100%; }
+      .portal-table thead { display: none; }
+      .portal-table tr {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .portal-table tr:last-child { border-bottom: 0; }
+      .portal-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+        border: 0;
+        padding: 6px 0;
+        text-align: right;
+      }
+      .portal-table td::before {
+        content: attr(data-label);
+        flex: 0 0 auto;
+        padding-top: 2px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        text-align: left;
+      }
+      .portal-table td[colspan] { display: block; padding: 8px 0; text-align: center; }
+      .portal-table td[colspan]::before { display: none; }
+      .portal-table td .status-badge { white-space: nowrap; }
     }
     @media (max-width: 520px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .stat-box { padding: 18px 16px; }
+      .stat-label { font-size: 0.68rem; letter-spacing: 0.04em; margin-bottom: 6px; }
+      .stat-val { font-size: 1.6rem; }
+    }
+    @media (max-width: 360px) {
       .stats-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -526,11 +589,11 @@
 
               return `
                 <tr>
-                  <td>${dateStr}</td>
-                  <td><strong>${s.plan}</strong></td>
-                  <td>$${s.amountUsd}</td>
-                  <td style="color: #4ade80; font-weight: 700;">+$${s.commissionUsd}</td>
-                  <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                  <td data-label="Date">${dateStr}</td>
+                  <td data-label="Product Plan"><strong>${s.plan}</strong></td>
+                  <td data-label="Order Total">$${s.amountUsd}</td>
+                  <td data-label="Your Cut" style="color: #4ade80; font-weight: 700;">+$${s.commissionUsd}</td>
+                  <td data-label="Status"><span class="status-badge ${statusClass}">${statusText}</span></td>
                 </tr>
               `;
             }).join('');

@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>Manage License — Loki HUD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +24,10 @@
       --red: #f87171;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* Author display rules must never reveal sections that carry the hidden attribute. */
+    [hidden] { display: none !important; }
+    /* Discord CTAs are temporarily hidden; remove .discord-cta-hidden in the markup to re-enable them. */
+    .discord-cta-hidden { display: none !important; }
     body {
       background: radial-gradient(900px 500px at 50% -10%, rgba(245,158,11,0.08), transparent 60%), var(--bg-primary);
       color: var(--text-main);
@@ -180,6 +187,27 @@
     }
     .note { color: var(--text-muted); font-size: 0.8rem; line-height: 1.6; margin-top: 22px; }
     .note a { color: var(--accent-gold); }
+
+    /* Mobile polish: comfortable header/action targets and a clean stacked layout. */
+    @media (max-width: 900px) {
+      .brand { min-height: 44px; }
+      .back-link { min-height: 44px; padding: 6px 0; }
+    }
+    @media (max-width: 560px) {
+      .topbar { gap: 10px; margin-bottom: 16px; }
+      .back-link { font-size: 0.84rem; }
+      .actions { flex-direction: column; }
+      .actions .btn { width: 100%; }
+      .upgrade { flex-direction: column; align-items: stretch; }
+      .upgrade .copy { min-width: 0; flex-basis: 100%; }
+      .upgrade .btn { width: 100%; }
+    }
+    @media (max-width: 420px) {
+      body { padding: 24px 14px 48px; }
+      .card { padding: 22px 18px; border-radius: 18px; }
+      .key-row input { font-size: 0.9rem; }
+      .back-link { font-size: 0.8rem; }
+    }
   </style>
 </head>
 <body>
@@ -194,7 +222,7 @@
       <p class="sub">Paste your license key to see its status, download it again, or upgrade it. No account needed - your key is your license.</p>
 
       <div class="key-row">
-        <input id="keyInput" type="text" spellcheck="false" autocomplete="off" placeholder="Paste your 32-character license key" aria-label="License key">
+        <input id="keyInput" type="text" spellcheck="false" autocomplete="off" placeholder="Paste your 32-character key" aria-label="License key">
         <button class="btn btn-primary" id="lookupBtn" onclick="lookup()">Open</button>
       </div>
       <div class="error" id="errorLine"></div>
@@ -244,7 +272,8 @@
           <a class="btn btn-primary" id="downloadAppBtn" href="#" download><i class="ph-bold ph-download-simple"></i> Download App</a>
           <button class="btn btn-ghost" onclick="downloadKey()"><i class="ph-bold ph-download-simple"></i> Download key (.txt)</button>
           <a class="btn btn-ghost" id="guideLink" href="https://d1q4n4qb8q811f.cloudfront.net/file/guide/windows" download><i class="ph-bold ph-file-text"></i> Windows install help</a>
-          <a class="btn btn-discord" href="https://discord.gg/fab9WUG39U" target="_blank"><i class="ph-bold ph-discord-logo"></i> Support</a>
+          <!-- Discord CTAs are hidden for now with .discord-cta-hidden. Remove that class to re-enable them. -->
+          <a class="btn btn-discord discord-cta-hidden" href="https://discord.gg/fab9WUG39U" target="_blank"><i class="ph-bold ph-discord-logo"></i> Support</a>
         </div>
 
         <div class="install-guide">
@@ -255,7 +284,8 @@
         </div>
       </div>
 
-      <p class="note">
+      <!-- Hidden while Discord support is off. Remove the class from this paragraph to re-enable it. -->
+      <p class="note discord-cta-hidden">
         Lost your key? Open a <a href="https://discord.gg/fab9WUG39U" target="_blank">Discord ticket</a> with the email you used at checkout - we can look it up.
       </p>
     </div>

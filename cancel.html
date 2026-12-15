@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>Payment Cancelled — Loki HUD</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,8 +139,11 @@
       justify-content: center;
       gap: 6px;
     }
+    /* Discord CTAs are temporarily hidden; remove .discord-cta-hidden in the markup to re-enable them. */
+    .discord-cta-hidden { display: none !important; }
     /* Mobile polish: everything stays inside the viewport and stacks cleanly */
     @media (max-width: 560px) {
+      body { padding: 18px 16px; }
       .mandatory-notice-banner {
         position: static !important;
         padding: 12px 14px !important;
@@ -149,7 +155,7 @@
       .status-card { padding: 30px 20px; }
       h1 { font-size: 1.5rem; }
       p { font-size: 0.9rem; margin-bottom: 26px; }
-      .btn { padding: 13px 18px; }
+      .btn { padding: 13px 18px; min-height: 48px; }
       .cancel-notice { font-size: 0.74rem; }
     }
   </style>
@@ -166,7 +172,7 @@
 
     <h1>Checkout Cancelled</h1>
     <p>
-      Your transaction was stopped and <strong>no charges were made</strong>. You can return to choose a plan or join our Discord if you need assistance.
+      Your transaction was stopped and <strong>no charges were made</strong>. You can return to choose a plan<span class="discord-cta-hidden">, or join our Discord if you need assistance</span>.
     </p>
 
     <div class="status-actions">
@@ -174,7 +180,8 @@
       <a href="https://loki.live/#pricing" class="btn btn-primary">
         <i class="ph-bold ph-shopping-bag-open"></i> Return to Pricing Plans
       </a>
-      <a href="https://discord.gg/fab9WUG39U" target="_blank" class="btn btn-outline">
+      <!-- Discord CTAs are hidden for now with .discord-cta-hidden. Remove that class to re-enable them. -->
+      <a href="https://discord.gg/fab9WUG39U" target="_blank" class="btn btn-outline discord-cta-hidden">
         <i class="ph-bold ph-discord-logo"></i> Join Discord for Help
       </a>
     </div>

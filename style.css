@@ -481,14 +481,28 @@ p {
 }
 
 /* ==========================================================================
-   HERO SECTION
+   HERO SECTION — promise + CTA (the product walkthrough follows)
    ========================================================================== */
 .hero-section {
-  padding: 100px 0 60px;
+  padding: 100px 0 64px;
   text-align: center;
 }
 .hero-container {
-  max-width: 860px;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 .hero-badge {
   display: inline-flex;
@@ -501,23 +515,177 @@ p {
   border-radius: 30px;
   font-size: 0.85rem;
   font-weight: 600;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.04), 0 10px 30px rgba(245, 158, 11, 0.08);
 }
 .hero-title {
-  font-size: 3.4rem;
-  line-height: 1.15;
+  font-size: clamp(2.35rem, 4vw, 3.4rem);
+  line-height: 1.07;
+  letter-spacing: -0.04em;
   margin-bottom: 20px;
+  max-width: 980px;
+  text-wrap: balance;
 }
 .hero-subtitle {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
+  line-height: 1.68;
   color: var(--text-muted);
-  margin-bottom: 36px;
+  margin-bottom: 32px;
+  max-width: 42rem;
 }
 .hero-actions {
   display: flex;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: 0;
+}
+.hero-actions .btn-lg { padding-left: 22px; padding-right: 22px; }
+.hero-strip { margin-top: 46px; }
+
+/* ==========================================================================
+   HOW IT WORKS — capture, answer, review
+   ========================================================================== */
+.how-section {
+  padding: 92px 0;
+}
+.how-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
+  gap: 44px;
+  align-items: stretch;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.how-copy { min-width: 0; }
+.how-title {
+  font-size: clamp(1.8rem, 2.4vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 0;
+  text-wrap: balance;
+}
+.how-points {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border-color);
+  max-width: 38rem;
+}
+.how-points li {
+  display: flex;
+  align-items: flex-start;
   gap: 16px;
-  margin-bottom: 60px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.how-point-mark {
+  flex: 0 0 34px;
+  padding-top: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-gold);
+}
+.how-points strong { color: #f8fafc; font-weight: 600; }
+
+/* The large worksheet capture is the stage; the short-answer overlay floats over
+   its empty right-hand space, matching the simulator composition. */
+.how-visual {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+}
+.how-stage {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+.how-glow {
+  position: absolute;
+  inset: 2% -10%;
+  background:
+    radial-gradient(ellipse 55% 32% at 55% 84%, rgba(245, 158, 11, 0.24), transparent 72%),
+    radial-gradient(ellipse 48% 32% at 30% 18%, rgba(56, 189, 248, 0.10), transparent 72%);
+  filter: blur(32px);
+  pointer-events: none;
+  z-index: 0;
+}
+.how-question-frame,
+.how-answer-frame {
+  position: relative;
+  pointer-events: none;
+  user-select: none;
+}
+.how-question-frame {
+  width: 100%;
+  z-index: 1;
+}
+.how-question {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 30px 55px rgba(0, 0, 0, 0.62)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.how-answer-frame {
+  position: absolute;
+  top: 44%;
+  right: 5%;
+  width: 46%;
+  z-index: 2;
+}
+.how-answer {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (min-width: 1001px) {
+  /* One sentence per line when the copy sits in the narrower left column. */
+  .how-title-line { display: block; }
+
+  /* Let the copy span the full height of the visual; the three bullets share
+     the remaining space so the left column doesn't leave a gap underneath. */
+  .how-copy {
+    display: flex;
+    flex-direction: column;
+  }
+  .how-points {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .how-points li {
+    flex: 1;
+    align-items: center;
+  }
+}
+@media (max-width: 1000px) {
+  .how-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+  }
+  .how-copy {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .how-visual {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .how-title { max-width: none; }
 }
 .hero-requirements-note {
   display: inline-flex;
@@ -655,6 +823,25 @@ p {
     radial-gradient(ellipse 65% 55% at 50% -8%, rgba(245, 158, 11, 0.24), transparent 72%),
     radial-gradient(ellipse 45% 45% at 6% 58%, rgba(56, 189, 248, 0.11), transparent 72%),
     radial-gradient(ellipse 45% 45% at 96% 46%, rgba(168, 85, 247, 0.10), transparent 72%);
+}
+
+/* ---- HOW IT WORKS — worksheet grid + warm gold flare ---- */
+#how-it-works::before {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 46px 46px, 46px 46px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 48%, #000 0%, transparent 86%);
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 48%, #000 0%, transparent 86%);
+}
+#how-it-works::after {
+  background-image:
+    linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.45), transparent),
+    radial-gradient(ellipse 55% 50% at 80% 18%, rgba(245, 158, 11, 0.13), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 18% 92%, rgba(56, 189, 248, 0.09), transparent 72%);
+  background-size: 100% 1px, 100% 100%, 100% 100%;
+  background-position: top center, center, center;
+  background-repeat: no-repeat, no-repeat, no-repeat;
 }
 
 /* ---- STEALTH PROOF — cool cyan hatch ---- */
@@ -1012,11 +1199,6 @@ p {
   box-shadow: 0 20px 50px rgba(245, 158, 11, 0.25);
 }
 
-.pricing-card.founder {
-  background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), rgba(18, 24, 38, 0.7) 45%);
-  border-color: rgba(245, 158, 11, 0.5);
-}
-
 .featured-ribbon {
   position: absolute;
   top: -14px;
@@ -1031,12 +1213,6 @@ p {
   padding: 4px 16px;
   border-radius: 20px;
   box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
-}
-
-.founder-ribbon {
-  background: var(--accent-gold);
-  color: #0b1220;
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
 }
 
 .scarcity-pill {
@@ -1079,11 +1255,6 @@ p {
 .plan-badge.cyan {
   background: rgba(56, 189, 248, 0.15);
   color: var(--accent-cyan);
-}
-.plan-badge.founder-badge {
-  background: rgba(245, 158, 11, 0.14);
-  color: var(--accent-gold);
-  border: 1px solid rgba(245, 158, 11, 0.35);
 }
 .plan-header h3 {
   font-size: 1.6rem;
@@ -1139,14 +1310,6 @@ p {
 }
 .plan-features li.feature-no i { color: #f87171; }
 .plan-features li.feature-no { color: var(--text-muted); }
-.pricing-card.founder .plan-features li i {
-  color: var(--accent-gold);
-}
-.founder-btn:hover {
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
-}
-
 .pricing-clarifier {
   display: flex;
   align-items: flex-start;
@@ -1606,10 +1769,6 @@ p {
   overflow: hidden;
   transition: var(--transition);
 }
-.sim-stage.light-pattern {
-  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
-}
-
 .loki-window {
   width: 440px;
   min-height: 250px;
@@ -1677,6 +1836,7 @@ p {
 
 .loki-body {
   flex: 1;
+  min-width: 0;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -1701,10 +1861,6 @@ p {
 .loki-feed.scale-small { font-size: 0.78rem; }
 .loki-feed.scale-medium { font-size: 0.9rem; }
 .loki-feed.scale-large { font-size: 1.05rem; }
-
-.loki-feed.flipped-math {
-  transform: scaleY(-1);
-}
 
 .greeting-text {
   color: inherit;
@@ -1740,37 +1896,6 @@ p {
 @keyframes pulse {
   0% { opacity: 0.3; }
   100% { opacity: 1; }
-}
-
-.loki-input-area {
-  margin-top: 10px;
-  border-top: 1px solid var(--border-color);
-  padding-top: 10px;
-}
-.input-label {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-.input-row {
-  display: flex;
-  gap: 6px;
-  margin-top: 4px;
-}
-.input-row input {
-  flex: 1;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid var(--border-color);
-  color: #fff;
-  padding: 6px 10px;
-  border-radius: 6px;
-  font-size: 0.82rem;
-}
-.btn-send-mini {
-  background: var(--accent-gold);
-  border: none;
-  border-radius: 6px;
-  padding: 0 10px;
-  cursor: pointer;
 }
 
 /* ==========================================================================
@@ -2895,346 +3020,6 @@ html.lb-open body { overflow: hidden; }
 }
 
 
-/* ==========================================================================
-   STATUS PAGE (status.html) + LIVE NAV DOT
-   ========================================================================== */
-
-/* ---- Nav "Status" live indicator ---- */
-.nav-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #4ade80;
-  display: inline-block;
-  margin-right: 7px;
-  vertical-align: middle;
-  box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
-  animation: navStatusPulse 2s ease-in-out infinite;
-}
-@keyframes navStatusPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.72); }
-}
-.nav-links a.nav-active,
-.nav-links a.nav-active:hover {
-  color: #ffffff;
-}
-
-/* ---- Status page ambience (cyan/live hatch, matching the other sections) ---- */
-#status-section::before {
-  background-image: repeating-linear-gradient(115deg, rgba(56, 189, 248, 0.05) 0 2px, transparent 2px 30px);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 84%, transparent 100%);
-}
-#status-section::after {
-  background-image:
-    linear-gradient(90deg, transparent, rgba(74, 222, 128, 0.35), transparent),
-    radial-gradient(ellipse 70% 60% at 50% -10%, rgba(74, 222, 128, 0.12), transparent 72%),
-    radial-gradient(ellipse 55% 55% at 100% 104%, rgba(56, 189, 248, 0.12), transparent 72%);
-  background-size: 100% 1px, 100% 100%, 100% 100%;
-  background-position: top center, center, center;
-  background-repeat: no-repeat, no-repeat, no-repeat;
-}
-
-.status-section {
-  padding: 60px 0 100px;
-}
-.status-section .section-header {
-  margin-bottom: 36px;
-}
-
-/* ---- OS tab switcher ---- */
-.status-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 26px;
-  padding: 6px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-color);
-  border-radius: 30px;
-}
-.status-tab {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 10px 24px;
-  border-radius: 24px;
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: var(--transition);
-}
-.status-tab i {
-  font-size: 1.15rem;
-}
-.status-tab:hover {
-  color: #ffffff;
-}
-.status-tab.active {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: var(--border-color-active);
-  color: #ffffff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-}
-.status-tab.active i {
-  color: var(--accent-gold);
-}
-
-/* ---- Summary banner ---- */
-.status-summary {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 22px;
-  border-radius: var(--radius-md);
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 26px;
-}
-.status-summary.all-good {
-  color: #86efac;
-  background: rgba(74, 222, 128, 0.08);
-  border: 1px solid rgba(74, 222, 128, 0.3);
-}
-.status-summary.attention {
-  color: #fcd34d;
-  background: rgba(245, 158, 11, 0.08);
-  border: 1px solid rgba(245, 158, 11, 0.32);
-}
-.status-summary-dot {
-  flex-shrink: 0;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
-.status-summary.all-good .status-summary-dot {
-  background: #4ade80;
-  box-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
-}
-.status-summary.attention .status-summary-dot {
-  background: var(--accent-gold);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.85);
-  animation: statsLivePulse 1.8s ease-in-out infinite;
-}
-
-/* ---- Platform group panel ---- */
-.status-group {
-  background:
-    radial-gradient(circle at top right, rgba(245, 158, 11, 0.07), transparent 55%),
-    var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-xl);
-  padding: 28px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-}
-.status-group-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-.status-group-title {
-  font-size: 1.15rem;
-}
-.status-group-sub {
-  font-size: 0.85rem;
-  margin-top: 4px;
-}
-.status-group-count {
-  flex-shrink: 0;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-color);
-  padding: 6px 12px;
-  border-radius: 30px;
-}
-
-/* ---- Service grid + cards ---- */
-.status-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-.status-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 18px 16px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  transition: var(--transition);
-}
-.status-card:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-color-active);
-  transform: translateY(-3px);
-}
-.status-state {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-.status-state-dot {
-  flex-shrink: 0;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-}
-.status-state.operational {
-  color: #4ade80;
-}
-.status-state.operational .status-state-dot {
-  background: #4ade80;
-  box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
-}
-.status-state.coming {
-  color: var(--accent-gold);
-}
-.status-state.coming .status-state-dot {
-  background: var(--accent-gold);
-  box-shadow: 0 0 8px rgba(245, 158, 11, 0.85);
-  animation: statsLivePulse 1.8s ease-in-out infinite;
-}
-.status-state.degraded {
-  color: #fbbf24;
-}
-.status-state.degraded .status-state-dot {
-  background: #fbbf24;
-  box-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
-}
-.status-state.down {
-  color: #f87171;
-}
-.status-state.down .status-state-dot {
-  background: #f87171;
-  box-shadow: 0 0 8px rgba(248, 113, 113, 0.85);
-}
-.status-name {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.35;
-}
-.status-version {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-.status-note {
-  color: #64748b;
-}
-.status-details {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--accent-gold);
-  text-decoration: none;
-  border-bottom: 1px dashed rgba(245, 158, 11, 0.5);
-  transition: var(--transition);
-}
-.status-details:hover {
-  color: #fbbf24;
-}
-
-/* ---- Footnote + loading state ---- */
-.status-footnote {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 24px;
-  text-align: center;
-  font-size: 0.82rem;
-  color: #64748b;
-}
-.status-footnote strong {
-  color: var(--text-muted);
-}
-.status-loading {
-  grid-column: 1 / -1;
-  padding: 24px;
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-@media (max-width: 1024px) {
-  .status-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 560px) {
-  .status-section { padding: 40px 0 70px; }
-  .status-tabs { width: 100%; }
-  .status-tab { flex: 1; padding: 10px 12px; font-size: 0.9rem; }
-  .status-tab i { font-size: 1.05rem; }
-  .status-summary { padding: 14px 16px; font-size: 0.88rem; align-items: flex-start; }
-  .status-group { padding: 20px 16px; border-radius: var(--radius-lg); }
-  .status-group-head { margin-bottom: 16px; }
-  .status-grid { grid-template-columns: 1fr; gap: 12px; }
-  .status-name { font-size: 0.95rem; }
-  .status-card { padding: 16px 14px; }
-}
-
-/* Lifetime is no longer a pricing card: a callout under the plan grid */
-.lifetime-band {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  max-width: 760px;
-  margin: 0 auto 40px;
-  padding: 22px 26px;
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(56, 189, 248, 0.05));
-  border: 1px solid rgba(168, 85, 247, 0.35);
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-}
-.lifetime-band-text {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: 1 1 380px;
-  min-width: 0;
-}
-.lifetime-band-text p {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: #cbd5e1;
-}
-.lifetime-band-text strong { color: #ffffff; }
-.lifetime-band .btn { flex: 0 0 auto; }
-@media (max-width: 640px) {
-  .lifetime-band { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px; }
-  /* flex-basis is a height once the band stacks, so the 380px row basis has to be dropped */
-  .lifetime-band-text { flex: 0 0 auto; flex-direction: column; align-items: flex-start; gap: 10px; }
-  .lifetime-band .btn { width: 100%; justify-content: center; }
-}
-
-
 /* Pre-purchase requirements: the reasons a sale would fail (managed laptop, no admin) */
 .req-band {
   max-width: 760px;
@@ -3332,4 +3117,758 @@ html.lb-open body { overflow: hidden; }
   .brand-name { font-size: 1.08rem; }
   .brand-badge { display: none; }
   .nav-toggle { width: 40px; height: 40px; margin-left: 8px; }
+}
+
+/* ==========================================================================
+   HERO + HOW IT WORKS — MOBILE
+   The hero becomes a tight centered promise; the walkthrough section keeps
+   its two rows and enlarges the question card so the worksheet stays readable
+   at 375px. Nothing animates.
+   ========================================================================== */
+@media (max-width: 600px) {
+  .hero-section { padding: 26px 0 36px; }
+  .hero-container { gap: 18px; }
+  .hero-copy { text-align: center; }
+  .hero-badge {
+    font-size: 0.74rem;
+    padding: 6px 13px;
+    margin-bottom: 12px;
+  }
+  .hero-title {
+    font-size: clamp(1.78rem, 7.5vw, 2.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+  .hero-subtitle {
+    font-size: 0.94rem;
+    line-height: 1.58;
+    margin-bottom: 20px;
+  }
+  .hero-actions { margin-bottom: 18px; gap: 8px; }
+  .hero-actions .btn {
+    min-height: 46px;
+    padding: 12px 18px;
+    font-size: 0.94rem;
+  }
+  .hero-strip { margin-top: 36px; }
+
+  .how-grid { gap: 30px; }
+  .how-title { font-size: clamp(1.55rem, 6.4vw, 1.95rem); }
+  .how-points { margin-top: 22px; }
+  .how-points li { gap: 12px; padding: 14px 0; font-size: 0.92rem; }
+  .how-point-mark { flex-basis: 28px; }
+  .how-visual { max-width: none; margin: 0 auto; }
+  .how-glow { inset: 0 -16%; }
+  .how-question-frame { width: 100%; }
+}
+
+@media (max-width: 420px) {
+  /* Keep the hero badge on one line on the narrowest phones. */
+  .hero-badge {
+    font-size: 0.68rem;
+    padding: 6px 11px;
+    gap: 6px;
+  }
+}
+
+/* ==========================================================================
+   FEATURES PANEL
+   A real-capture selector: a list of feature topics beside one large preview.
+   Tabs are a rail on desktop and a grid above the preview on smaller screens.
+   ========================================================================== */
+.features-panel-section .section-title { text-wrap: balance; }
+.feature-panel {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  max-width: 1152px;
+  margin: 0 auto;
+}
+.feature-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.feature-tab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text-muted);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.feature-tab:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.feature-tab:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+.feature-tab.is-active {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.03));
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #ffffff;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+.feature-tab-icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  background: rgba(245, 158, 11, 0.08);
+  color: var(--accent-gold);
+  font-size: 1.15rem;
+}
+.feature-tab.is-active .feature-tab-icon {
+  border-color: transparent;
+  background: linear-gradient(135deg, #f59e0b, #b45309);
+  color: #0b0f17;
+}
+.feature-tab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.feature-tab-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #f8fafc;
+}
+.feature-tab-desc {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+.feature-tab.is-active .feature-tab-desc { color: #cbd5e1; }
+.feature-panes { min-width: 0; }
+.feature-pane {
+  margin: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: #0a0e16;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.35);
+}
+.feature-pane[hidden] { display: none; }
+.feature-pane img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.feature-pane:not([hidden]) { animation: featureFade .28s ease both; }
+@keyframes featureFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-pane:not([hidden]) { animation: none; }
+}
+@media (max-width: 1100px) {
+  .feature-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .feature-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+@media (max-width: 600px) {
+  .feature-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature-tab {
+    padding: 11px 10px;
+    gap: 8px;
+  }
+  .feature-tab-desc { display: none; }
+  .feature-tab-icon {
+    flex-basis: 28px;
+    width: 28px;
+    height: 28px;
+    font-size: 0.92rem;
+  }
+  .feature-pane { border-radius: var(--radius-lg); }
+}
+
+/* ==========================================================================
+   MULTI-IMAGE FEATURE
+   This one is a transparent composition built from the raw captures, so the
+   worksheet cards and answer panel sit directly on the site background rather
+   than on a baked-in flat backdrop. The surrounding pane keeps its boundary.
+   ========================================================================== */
+.feature-pane--multi {
+  background: transparent;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.22);
+}
+.mi-composition {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.mi-card {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid rgba(214, 167, 67, 0.72);
+  border-radius: 12px;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.32);
+}
+.mi-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mi-card--graph {
+  top: 2%;
+  left: 2%;
+  width: 52%;
+}
+.mi-card--question {
+  top: 61%;
+  left: 2%;
+  width: 52%;
+}
+.mi-badge {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  width: clamp(20px, 4.4cqw, 34px);
+  height: clamp(20px, 4.4cqw, 34px);
+  border-radius: 50%;
+  background: #d9a326;
+  color: #1b1405;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-size: clamp(10px, 1.8cqw, 14px);
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+.mi-badge--bottom {
+  top: auto;
+  bottom: 0.55rem;
+}
+.mi-overlay {
+  position: absolute;
+  top: 22%;
+  right: 2%;
+  z-index: 3;
+  width: 38%;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 0 32px rgba(245, 158, 11, 0.16), 0 24px 50px rgba(0, 0, 0, 0.5);
+}
+.mi-overlay img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mi-arrow {
+  position: absolute;
+  top: 45%;
+  left: 54%;
+  z-index: 1;
+  width: 5%;
+  color: var(--accent-gold);
+}
+@media (max-width: 600px) {
+  .mi-card { border-radius: 8px; }
+  .mi-badge { top: 0.35rem; right: 0.35rem; }
+  .mi-badge--bottom { top: auto; bottom: 0.35rem; }
+  .mi-overlay { border-radius: 10px; }
+}
+
+/* ==========================================================================
+   CUSTOMIZE / CUSTOM AI FEATURES
+   The settings window is the only subject. It is centered in the transparent
+   pane and sized to fill the pane height, so it sits directly on the site
+   background without an overlay taking up room beside it.
+   ========================================================================== */
+.feature-pane--ui {
+  background: transparent;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.22);
+}
+.ui-composition {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  isolation: isolate;
+}
+.ui-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 75%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0b0f17;
+  box-shadow: 0 0 32px rgba(245, 158, 11, 0.12), 0 22px 44px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+}
+.ui-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 600px) {
+  .ui-window { border-radius: 10px; }
+}
+
+/* ==========================================================================
+   REVIEW LIBRARY FEATURE
+   The saved review page is entirely real UI; only the wrapper is styled here.
+   Copy sits on the left, and the page stack sits on the right, matching the
+   How it works section's text + visual rhythm.
+   ========================================================================== */
+.review-composition {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 20px 24px;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+.review-copy {
+  min-width: 0;
+  align-self: center;
+}
+.review-kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+.review-title {
+  font-size: clamp(1.05rem, 1.7vw, 1.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+.review-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-color);
+}
+.review-points li {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.review-points strong {
+  color: #f8fafc;
+  font-weight: 600;
+}
+.review-point-mark {
+  flex: 0 0 28px;
+  padding-top: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-gold);
+}
+.review-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  align-self: stretch;
+  isolation: isolate;
+}
+.review-sheet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56%;
+  aspect-ratio: 960 / 1750;
+  border-radius: 12px;
+  transform-origin: center;
+}
+.review-sheet--back {
+  z-index: 1;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  background: linear-gradient(180deg, #131a28, #0b0f17);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.review-sheet--back-a {
+  transform: translate(-64%, -50%) rotate(-6deg);
+}
+.review-sheet--back-b {
+  transform: translate(-36%, -50%) rotate(6deg);
+}
+.review-sheet--front {
+  z-index: 2;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 39, 0.65);
+  background: #0b0f17;
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.12), 0 26px 55px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -50%);
+}
+.review-sheet--front img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 600px) {
+  .review-composition {
+    display: block;
+    padding: 0;
+  }
+  .review-copy { display: none; }
+  .review-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .review-sheet {
+    width: 31.5%;
+    border-radius: 8px;
+  }
+}
+
+/* ==========================================================================
+   PLAN CARD SHARED STYLES
+   The Basic / Pro distinction lives directly inside the two plan cards.
+   ========================================================================== */
+.plan-badge {
+  max-width: 100%;
+  line-height: 1.35;
+}
+.plan-badge i {
+  margin-right: 5px;
+  font-size: 0.95em;
+  vertical-align: -1px;
+}
+.plan-features li.feature-no strong {
+  color: #fca5a5;
+}
+
+/* ==========================================================================
+   INTERACTIVE PLAYGROUND REDESIGN
+   The playground now runs over a real sample question page. The overlay is
+   positioned on the right so its background opacity is visible against the
+   white page, and Text-Only mode strips the overlay back to just the answer.
+   ========================================================================== */
+.sim-stage {
+  display: block;
+  width: 100%;
+  max-width: 964px;
+  min-height: 560px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0;
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.sim-environment {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+.sim-question-paper {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: none;
+}
+.sim-question-paper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+.sim-stage .loki-window {
+  position: absolute;
+  top: 42%;
+  right: 24px;
+  z-index: 2;
+  width: min(340px, 46%);
+  max-width: none;
+  min-height: 0;
+}
+.sim-stage .loki-body {
+  padding-top: 28px;
+}
+.loki-capture-tray {
+  min-width: 0;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.loki-capture-tray[hidden] { display: none; }
+.loki-capture-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+.loki-capture-head span:last-child { color: var(--text-muted); }
+.loki-capture-list {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+.loki-capture-thumb {
+  flex: 0 0 66px;
+  width: 66px;
+  height: 38px;
+  object-fit: contain;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 4px;
+  background: #ffffff;
+  transition: transform 0.2s ease;
+}
+.loki-capture-list.is-rotated .loki-capture-thumb {
+  transform: rotate(180deg);
+}
+.short-answer {
+  padding: 18px 0;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.loki-window.text-only-mode .loki-feed,
+.loki-window.text-only-mode .loki-feed p,
+.loki-window.text-only-mode .loki-feed h4,
+.loki-window.text-only-mode .loki-feed strong,
+.loki-window.text-only-mode .loki-feed li,
+.loki-window.text-only-mode .short-answer {
+  color: #0f172a;
+}
+.loki-window.text-only-mode .solution-box {
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+.loki-window.text-only-mode .sol-badge {
+  color: #92400e;
+}
+.loki-window.text-only-mode .loki-capture-tray,
+.loki-window.text-only-mode .loki-header-watermark {
+  display: none !important;
+}
+.loki-window.sim-black-text .loki-feed,
+.loki-window.sim-black-text .loki-feed p,
+.loki-window.sim-black-text .loki-feed h4,
+.loki-window.sim-black-text .loki-feed strong,
+.loki-window.sim-black-text .loki-feed li,
+.loki-window.sim-black-text .short-answer {
+  color: #0f172a;
+}
+.toggle-btn:disabled,
+.switch-group input[type="checkbox"]:disabled,
+.control-group input[type="range"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (max-width: 1180px) {
+  .sim-wrapper { grid-template-columns: 1fr; }
+}
+@media (max-width: 800px) {
+  .sim-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    min-height: 0;
+    padding: 14px;
+    background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  }
+  .sim-environment {
+    position: relative;
+    inset: auto;
+    display: block;
+    padding: 0;
+    overflow: visible;
+  }
+  .sim-question-paper {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 980 / 570;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 8px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+  }
+  .sim-stage .loki-window {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* ==========================================================================
+   DISCORD CTA KILL SWITCH
+   Discord buttons and links stay in the markup with their hrefs intact.
+   They are hidden for now by .discord-cta-hidden; remove that class (or the
+   rule below) to bring them back. success.html never uses this class.
+   ========================================================================== */
+.discord-cta-hidden { display: none !important; }
+/* Collapse the FAQ CTA wrapper while its only button is hidden. */
+.faq-cta:has(> .discord-cta-hidden:only-child) { display: none; }
+
+/* The "?" help affordance stays compact visually but gets a 44px hit area. */
+.shot-help { position: relative; }
+.shot-help::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+}
+
+/* ==========================================================================
+   FINAL MOBILE POLISH
+   Touch sizing, open spacing and compact layouts for phones and tablets.
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .toggle-btn {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .control-group input[type="range"] { height: 44px; }
+  .switch-group { min-height: 44px; }
+  .switch-group label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .switch-group input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Four short trust markers read better as a 2 x 2 grid on tablets. */
+  .feature-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 800px) {
+  /* In Text-Only mode the overlay sits below the worksheet on phones; make
+     the stage white so the black answer is still on a clean white page. */
+  .sim-stage:has(.loki-window.text-only-mode) { background: #ffffff; }
+
+  /* Keep the overlay compact on phones while giving each sidebar action a
+     44px touch area (the transparent hit area extends beyond the 32px icon). */
+  .loki-sidebar {
+    width: 48px;
+    padding: 10px 0;
+    gap: 12px;
+  }
+  .loki-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
+  }
+  .loki-btn::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-links-group { gap: 0; }
+  .footer-links-group a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  /* The hero strip keeps its full 2 x 2 rhythm on tablets, then stacks. */
+  .feature-strip { grid-template-columns: 1fr; }
+  .hero-badge { line-height: 1.35; max-width: 100%; }
+
+  /* Long feature text should align to the icon, not the vertical centre. */
+  .plan-features li {
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+  .plan-features li > i { margin-top: 2px; }
+}
+
+@media (max-width: 560px) {
+  /* Center the compliance line when it wraps onto its own line. */
+  .offline-tag {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-badge {
+    font-size: 0.7rem;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  /* On very narrow phones let the OS icon, name and setup tag stack cleanly. */
+  .os-toggle-btn {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+  .os-toggle-btn .os-tag { margin-left: 0; }
 }
