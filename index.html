@@ -194,18 +194,18 @@
 
       <div class="feature-panel">
         <div class="feature-tabs" role="tablist" aria-label="Loki features">
-          <button type="button" class="feature-tab is-active" role="tab" id="ftab-capture" aria-selected="true" aria-controls="fpanel-capture" tabindex="0" data-feature="capture">
-            <span class="feature-tab-icon"><i class="ph-bold ph-cursor-click"></i></span>
-            <span class="feature-tab-body">
-              <span class="feature-tab-title">Capture</span>
-              <span class="feature-tab-desc">Grab the question from your work</span>
-            </span>
-          </button>
-          <button type="button" class="feature-tab" role="tab" id="ftab-multi" aria-selected="false" aria-controls="fpanel-multi" tabindex="-1" data-feature="multi">
+          <button type="button" class="feature-tab is-active" role="tab" id="ftab-multi" aria-selected="true" aria-controls="fpanel-multi" tabindex="0" data-feature="multi">
             <span class="feature-tab-icon"><i class="ph-bold ph-images-square"></i></span>
             <span class="feature-tab-body">
               <span class="feature-tab-title">Multi-image</span>
               <span class="feature-tab-desc">Up to 5 screenshots per question</span>
+            </span>
+          </button>
+          <button type="button" class="feature-tab" role="tab" id="ftab-capture" aria-selected="false" aria-controls="fpanel-capture" tabindex="-1" data-feature="capture">
+            <span class="feature-tab-icon"><i class="ph-bold ph-cursor-click"></i></span>
+            <span class="feature-tab-body">
+              <span class="feature-tab-title">Capture</span>
+              <span class="feature-tab-desc">Grab the question from your work</span>
             </span>
           </button>
           <button type="button" class="feature-tab" role="tab" id="ftab-customize" aria-selected="false" aria-controls="fpanel-customize" tabindex="-1" data-feature="customize">
@@ -239,26 +239,26 @@
         </div>
 
         <div class="feature-panes">
-          <figure class="feature-pane is-active" id="fpanel-capture" role="tabpanel" aria-labelledby="ftab-capture" data-feature="capture" tabindex="0">
-            <img src="assets/captures/feature-capture.png" alt="Loki overlay confirming a screenshot was captured from an English worksheet" width="1410" height="881" loading="eager" decoding="async">
-          </figure>
-          <figure class="feature-pane feature-pane--multi" id="fpanel-multi" role="tabpanel" aria-labelledby="ftab-multi" data-feature="multi" tabindex="0" hidden>
+          <figure class="feature-pane feature-pane--multi is-active" id="fpanel-multi" role="tabpanel" aria-labelledby="ftab-multi" data-feature="multi" tabindex="0">
             <div class="mi-composition">
               <div class="mi-card mi-card--graph">
                 <span class="mi-badge" aria-hidden="true">1</span>
-                <img src="assets/captures/raw/mi-graph.png" alt="Velocity-time graph question describing a car's motion" width="780" height="540" loading="lazy" decoding="async">
+                <img src="assets/captures/raw/mi-graph.png" alt="Velocity-time graph question describing a car's motion" width="780" height="540" loading="eager" decoding="async">
               </div>
               <div class="mi-card mi-card--question">
                 <span class="mi-badge mi-badge--bottom" aria-hidden="true">2</span>
-                <img src="assets/captures/raw/mi-question.png" alt="Multiple-choice question asking for the car's acceleration" width="900" height="360" loading="lazy" decoding="async">
+                <img src="assets/captures/raw/mi-question.png" alt="Multiple-choice question asking for the car's acceleration" width="900" height="360" loading="eager" decoding="async">
               </div>
               <svg class="mi-arrow" viewBox="0 0 64 24" aria-hidden="true" focusable="false">
                 <path d="M3 12h55M48 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               <div class="mi-overlay">
-                <img src="assets/captures/transparent/mi-answer-cutout.png" alt="Loki overlay showing the worked acceleration calculation and final answer B" width="432" height="372" loading="lazy" decoding="async">
+                <img src="assets/captures/transparent/mi-answer-cutout.png" alt="Loki overlay showing the worked acceleration calculation and final answer B" width="432" height="372" loading="eager" decoding="async">
               </div>
             </div>
+          </figure>
+          <figure class="feature-pane" id="fpanel-capture" role="tabpanel" aria-labelledby="ftab-capture" data-feature="capture" tabindex="0" hidden>
+            <img src="assets/captures/feature-capture.png" alt="Loki overlay confirming a screenshot was captured from an English worksheet" width="1410" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="feature-pane feature-pane--ui" id="fpanel-customize" role="tabpanel" aria-labelledby="ftab-customize" data-feature="customize" tabindex="0" hidden>
             <div class="ui-composition">
@@ -629,7 +629,7 @@
     <div class="footer-bottom">
       <div class="container footer-bottom-flex">
         <p>&copy; 2026 Loki HUD. All rights reserved.</p>
-        <p class="offline-tag"><i class="ph-bold ph-shield-check"></i> Built for studying, not shortcutting &bull; Windows 11 &amp; macOS Universal</p>
+        <p class="offline-tag"><i class="ph-bold ph-shield-check"></i> Built for studying &bull; Windows 11 &amp; macOS Universal</p>
       </div>
     </div>
   </footer>
