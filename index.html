@@ -906,6 +906,28 @@
       });
     });
 
+    // The webhook arrives from Paddle, not the buyer, so the server records the buyer's address
+    // when checkout is about to open. The browser only carries the opaque reference through
+    // Paddle customData. If the request fails the checkout still opens; the alert says unknown.
+    async function createCheckoutReference() {
+      const controller = new AbortController();
+      const timer = setTimeout(function() { controller.abort(); }, 4000);
+      try {
+        const response = await fetch(`${BACKEND_URL}/api/paddle/checkout-ref`, {
+          method: 'POST',
+          signal: controller.signal,
+          cache: 'no-store'
+        });
+        if (!response.ok) return '';
+        const data = await response.json();
+        return data && typeof data.reference === 'string' ? data.reference : '';
+      } catch (error) {
+        return '';
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     // Checkout execution
     async function confirmPurchase() {
       if (!pendingCheckoutDuration) return;
@@ -935,6 +957,7 @@
       }
 
       try {
+        const checkoutRef = await createCheckoutReference();
         Paddle.Checkout.open({
           items: [{ priceId: paddleConfig.prices[basePlan], quantity: 1 }],
           customData: {
@@ -942,7 +965,8 @@
             program: selectedPlatform === 'mac' ? 'TFDMAC' : 'TFD',
             duration: '30days',
             source: 'website_checkout',
-            affiliate_code: savedRef
+            affiliate_code: savedRef,
+            checkout_ref: checkoutRef
           },
           settings: { displayMode: 'overlay', theme: 'dark', locale: 'en' }
         });
