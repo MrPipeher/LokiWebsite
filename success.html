@@ -326,15 +326,15 @@
 
     async function loadSession() {
       const urlParams = new URLSearchParams(window.location.search);
-      const sessionId = urlParams.get('session_id');
+      const transactionId = urlParams.get('transaction_id');
 
-      if (!sessionId) {
-        showError("No session ID found. If you completed a purchase, please contact support@loki.live.");
+      if (!transactionId) {
+        showError("No transaction ID found. If you completed a purchase, please contact support@loki.live.");
         return;
       }
 
       try {
-        const response = await fetch(`${BACKEND_URL}/api/stripe/session-status?session_id=${encodeURIComponent(sessionId)}`);
+        const response = await fetch(`${BACKEND_URL}/api/paddle/transaction-status?transaction_id=${encodeURIComponent(transactionId)}`);
         const data = await response.json();
 
         if (response.ok && data.success) {
@@ -402,7 +402,7 @@
       btn.disabled = true;
       btn.innerText = 'Opening checkout...';
       try {
-        const response = await fetch(`${BACKEND_URL}/api/stripe/create-upgrade-session`, {
+        const response = await fetch(`${BACKEND_URL}/api/paddle/create-upgrade-session`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ key: currentKey }),

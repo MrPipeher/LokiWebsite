@@ -406,7 +406,7 @@
       btn.disabled = true;
       btn.innerText = 'Opening checkout...';
       try {
-        const response = await fetch(`${BACKEND_URL}/api/stripe/create-upgrade-session`, {
+        const response = await fetch(`${BACKEND_URL}/api/paddle/create-upgrade-session`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ key: currentKey }),
