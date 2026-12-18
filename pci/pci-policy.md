@@ -64,14 +64,21 @@ access is limited to the owner. No card data is stored on these endpoints.
 
 ## 7. Secure development and change control
 
+Loki HUD follows `pci/secure-development.md` for its secure-development
+standard, vulnerability-management process, change-control procedure and
+post-change PCI confirmation. `pci/software-inventory.md` is the bespoke and
+third-party software inventory, and `pci/training.md` records the owner's
+annual secure-development training.
+
 Website changes are committed to the LokiWebsite repository. Changes that
 affect the payment page (`checkout.html`), its scripts, or the script inventory
 are reviewed by the owner. The payment-page script inventory and HTML hash
 baseline are updated in the same change as any approved modification. The
 weekly payment page monitor (`pci/README.md`) detects unapproved script,
-header, or HTML changes and alerts the server-alerts Discord webhook.
-Vulnerabilities in TPSP services are addressed by the TPSP; the owner applies
-website changes promptly.
+header, or HTML changes and alerts the server-alerts Discord webhook. The owner
+monitors CISA/CERT, OWASP and vendor advisories at least monthly and applies
+critical/high updates within one month; vulnerabilities in TPSP services are
+addressed by the TPSP.
 
 ## 8. Access control
 
@@ -113,8 +120,9 @@ compromise is suspected, the owner follows the response procedure in
 `pci/README.md`, preserves logs and reports, contacts the affected TPSPs
 (GitHub, Cloudflare, Authorize.Net / Kurv), and documents the incident.
 Security awareness for the sole proprietor includes phishing, credential
-protection, and payment-page tampering. The owner is responsible for all roles
-in this policy.
+protection, and payment-page tampering. The owner completes the secure
+development training in `pci/training.md` at least annually. The owner is
+responsible for all roles in this policy.
 
 ## 13. Policy review
 
