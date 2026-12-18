@@ -135,11 +135,17 @@ review.
 
 ## 11. Testing
 
-The payment page is monitored at least weekly for script and tamper changes.
-Loki HUD obtains external vulnerability scans of the payment page from a PCI
-SSC Approved Scanning Vendor at least quarterly, retains the reports, and
-remediates and rescans identified vulnerabilities. The owner reviews the
-results and the annual TPSP attestations.
+The payment page is monitored at least weekly for script and tamper changes
+(Requirements 11.5.2 and 11.6.1). Loki HUD obtains external vulnerability scans
+of the payment page from a PCI SSC Approved Scanning Vendor at least quarterly
+and after significant changes, resolves vulnerabilities scored 4.0 or higher,
+rescans and retains the reports. Loki HUD conducts external penetration testing
+of the CDE at least annually and after significant changes by a qualified
+independent tester using a documented methodology covering the CDE perimeter,
+the application layer (the Requirement 6.2.4 techniques) and any segmentation;
+findings are risk-ranked, remediated and retested, and results are retained for
+at least 12 months. The owner reviews the results and the annual TPSP
+attestations.
 
 ## 12. Information security program
 
