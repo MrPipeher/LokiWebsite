@@ -326,16 +326,20 @@
 
     async function loadSession() {
       const urlParams = new URLSearchParams(window.location.search);
-      const transactionId = urlParams.get('transaction_id');
+      const orderId = urlParams.get('order_id');
 
-      if (!transactionId) {
-        showError("No transaction ID found. If you completed a purchase, please contact support@loki.live.");
+      if (!orderId) {
+        showError("No order ID found. If you completed a purchase, please contact support@loki.live.");
         return;
       }
 
       try {
-        const response = await fetch(`${BACKEND_URL}/api/paddle/transaction-status?transaction_id=${encodeURIComponent(transactionId)}`);
+        const response = await fetch(`${BACKEND_URL}/api/authorize-net/order-status?order_id=${encodeURIComponent(orderId)}`);
         const data = await response.json();
+        if (response.status === 202) {
+          setTimeout(loadSession, 2000);
+          return;
+        }
 
         if (response.ok && data.success) {
           currentKey = data.key;
@@ -401,18 +405,7 @@
       const btn = document.getElementById('upgradeBtn');
       btn.disabled = true;
       btn.innerText = 'Opening checkout...';
-      try {
-        const response = await fetch(`${BACKEND_URL}/api/paddle/create-upgrade-session`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: currentKey }),
-        });
-        const data = await response.json();
-        if (data.url) { window.location.href = data.url; return; }
-        alert(data.error || 'Could not start the upgrade.');
-      } catch (_) {
-        alert('Could not start the upgrade. Please try again.');
-      }
+      alert('Card upgrades are temporarily unavailable while we switch payment providers. Email support@loki.live.');
       btn.disabled = false;
       renderUpgrade();
     }
@@ -429,7 +422,7 @@
       if (currentPlanText) lines.push(`Plan: ${currentPlanText}`);
       lines.push(
         '',
-        'Manage or upgrade this license:',
+        'Manage this license:',
         'https://loki.live/manage',
         '',
         'Keep this file private. Your key is your license.'

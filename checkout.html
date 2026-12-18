@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <title>Secure Checkout — Loki HUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://js.authorize.net/v1/Accept.js"></script>
+  <style>
+    :root {
+      --bg: #07090e;
+      --panel: #0d121d;
+      --panel-2: #111827;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-2: #fbbf24;
+      --cyan: #38bdf8;
+      --danger: #f87171;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    html { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); }
+    body { margin: 0; min-height: 100vh; background:
+      radial-gradient(900px 500px at 10% -10%, rgba(245, 158, 11, 0.10), transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, rgba(56, 189, 248, 0.08), transparent 55%),
+      var(--bg); }
+    a { color: inherit; text-decoration: none; }
+    .topbar { max-width: 1100px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; font-size: 18px; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, var(--gold), #d97706); color: #111827; font-size: 18px; }
+    .brand small { color: var(--muted); font-weight: 700; font-size: 11px; letter-spacing: 0.12em; }
+    .topbar .spacer { flex: 1; }
+    .back-link { color: var(--muted); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .back-link:hover { color: var(--text); }
+    .shell { max-width: 1060px; margin: 26px auto 70px; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+    .summary { padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(180deg, rgba(17, 24, 39, 0.88), rgba(13, 18, 29, 0.88)); position: sticky; top: 22px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-2); background: rgba(245, 158, 11, 0.10); border: 1px solid rgba(245, 158, 11, 0.22); padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .summary h1 { font-size: 28px; line-height: 1.15; margin: 18px 0 10px; letter-spacing: -0.03em; }
+    .summary .desc { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0 0 18px; }
+    .features { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; }
+    .features li { display: flex; gap: 10px; align-items: flex-start; color: #cbd5e1; font-size: 13px; line-height: 1.45; }
+    .features i { color: var(--gold-2); font-size: 15px; margin-top: 1px; }
+    .price-box { border-top: 1px solid var(--line); padding-top: 18px; display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+    .price-label { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .price { font-size: 32px; font-weight: 800; letter-spacing: -0.04em; font-family: 'JetBrains Mono', monospace; }
+    .price-note { color: var(--muted); font-size: 11px; text-align: right; line-height: 1.4; }
+    .trust { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+    .trust div { display: flex; align-items: center; gap: 9px; color: #cbd5e1; font-size: 12px; }
+    .trust i { color: var(--ok); font-size: 15px; }
+    .payment { padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: rgba(13, 18, 29, 0.86); }
+    .payment-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+    .payment-head h2 { font-size: 20px; margin: 0; letter-spacing: -0.02em; }
+    .secure-pill { display: inline-flex; align-items: center; gap: 6px; color: #a7f3d0; background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.22); padding: 6px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .field { display: block; margin-bottom: 14px; }
+    .field > span { display: block; color: #cbd5e1; font-size: 12px; font-weight: 600; margin-bottom: 7px; }
+    input, select { width: 100%; background: #070b12; border: 1px solid var(--line-strong); color: var(--text); border-radius: 10px; padding: 12px 13px; font: inherit; font-size: 14px; outline: none; transition: border-color 0.18s, box-shadow 0.18s; }
+    input::placeholder { color: #475569; }
+    input:focus, select:focus { border-color: rgba(245, 158, 11, 0.65); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.10); }
+    select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #94a3b8 50%), linear-gradient(135deg, #94a3b8 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 12px; }
+    .card-shell { background: #070b12; border: 1px solid var(--line-strong); border-radius: 12px; padding: 2px 13px; margin-bottom: 14px; }
+    .card-shell .card-top { display: flex; align-items: center; gap: 10px; }
+    .card-shell input { border: 0; background: transparent; box-shadow: none !important; padding-left: 0; }
+    .card-shell .card-top input { flex: 1; }
+    .card-shell .card-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 1px solid var(--line); padding-top: 10px; margin-bottom: 12px; }
+    .card-shell .card-bottom input { border: 0; background: transparent; box-shadow: none !important; padding-left: 0; }
+    .card-brand { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; min-width: 46px; text-align: right; font-weight: 700; }
+    .card-caption { color: var(--muted); font-size: 11px; margin: 8px 0 0; }
+    .pay-btn { width: 100%; border: 0; border-radius: 12px; padding: 15px 18px; background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #111827; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 9px; margin-top: 6px; box-shadow: 0 12px 30px rgba(245, 158, 11, 0.16); transition: filter 0.18s, transform 0.18s; }
+    .pay-btn:hover { filter: brightness(1.06); }
+    .pay-btn:active { transform: translateY(1px); }
+    .pay-btn:disabled { opacity: 0.65; cursor: wait; }
+    .terms { color: var(--muted); font-size: 11px; line-height: 1.55; margin: 14px 0 0; text-align: center; }
+    .terms a { color: #cbd5e1; text-decoration: underline; text-underline-offset: 2px; }
+    .error { min-height: 18px; margin: 12px 0 0; color: var(--danger); font-size: 12px; line-height: 1.5; text-align: center; }
+    .secure-foot { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 16px; display: flex; align-items: flex-start; gap: 9px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .secure-foot i { color: var(--cyan); font-size: 15px; margin-top: 1px; }
+    .loading-page { max-width: 620px; margin: 80px auto; padding: 28px; text-align: center; color: var(--muted); }
+    .loading-page h1 { color: var(--text); font-size: 24px; margin-bottom: 8px; }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
+      .summary { position: static; }
+    }
+    @media (max-width: 560px) {
+      .topbar { padding: 18px 18px; }
+      .shell { padding: 0 18px; margin-top: 12px; }
+      .summary, .payment { padding: 22px; border-radius: 18px; }
+      .row, .row-3 { grid-template-columns: 1fr; }
+      .price-box { align-items: flex-start; flex-direction: column; }
+      .price-note { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark"><i class="ph-bold ph-lightning"></i></span>
+      <span>LOKI <small>HUD</small></span>
+    </a>
+    <div class="spacer"></div>
+    <a class="back-link" href="/"><i class="ph-bold ph-arrow-left"></i> Back to site</a>
+  </header>
+
+  <main id="app">
+    <div class="loading-page" id="loadingPage">
+      <h1>Loading secure checkout</h1>
+      <p>Preparing your order...</p>
+    </div>
+    <div class="shell" id="checkoutShell" hidden>
+      <section class="summary">
+        <div class="eyebrow"><i class="ph-bold ph-shield-check"></i> Secure checkout</div>
+        <h1 id="productName">Loki HUD</h1>
+        <p class="desc" id="productDesc"></p>
+        <ul class="features" id="features"></ul>
+        <div class="price-box">
+          <div>
+            <div class="price-label">Total due today</div>
+            <div class="price" id="priceText">$0.00</div>
+          </div>
+          <div class="price-note">One-time payment<br>No subscription</div>
+        </div>
+        <div class="trust">
+          <div><i class="ph-bold ph-lightning"></i> Instant licence delivery on the next screen</div>
+          <div><i class="ph-bold ph-lock-key"></i> Card details are encrypted by Authorize.Net</div>
+          <div><i class="ph-bold ph-envelope-simple"></i> Receipt sent to your email</div>
+        </div>
+      </section>
+
+      <section class="payment">
+        <div class="payment-head">
+          <h2>Payment details</h2>
+          <span class="secure-pill"><i class="ph-bold ph-lock-key"></i> Encrypted</span>
+        </div>
+        <form id="checkoutForm" novalidate>
+          <label class="field">
+            <span>Email address</span>
+            <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+
+          <div class="field">
+            <span>Card information</span>
+            <div class="card-shell">
+              <div class="card-top">
+                <i class="ph-bold ph-credit-card" style="color:#64748b;font-size:18px"></i>
+                <input id="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="19" required>
+                <span class="card-brand" id="cardBrand">CARD</span>
+              </div>
+              <div class="card-bottom">
+                <input id="expiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" required>
+                <input id="cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" maxlength="4" required>
+              </div>
+              <p class="card-caption">Your card number never touches our server.</p>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Name on card</span>
+            <input id="cardName" autocomplete="cc-name" placeholder="Full name" required>
+          </label>
+
+          <label class="field">
+            <span>Billing address</span>
+            <input id="address" autocomplete="street-address" placeholder="Street address" required>
+          </label>
+
+          <div class="row-3">
+            <label class="field">
+              <span>City</span>
+              <input id="city" autocomplete="address-level2" placeholder="City" required>
+            </label>
+            <label class="field">
+              <span>State / Province</span>
+              <input id="state" autocomplete="address-level1" placeholder="GA" required>
+            </label>
+            <label class="field">
+              <span>ZIP / Postal</span>
+              <input id="zip" autocomplete="postal-code" placeholder="30238" required>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Country</span>
+            <select id="country" autocomplete="country-name" required>
+              <option value="USA">United States</option>
+              <option value="CAN">Canada</option>
+              <option value="GBR">United Kingdom</option>
+              <option value="AUS">Australia</option>
+              <option value="NZL">New Zealand</option>
+              <option value="IRL">Ireland</option>
+              <option value="DEU">Germany</option>
+              <option value="FRA">France</option>
+              <option value="NLD">Netherlands</option>
+              <option value="ESP">Spain</option>
+              <option value="ITA">Italy</option>
+            </select>
+          </label>
+
+          <button class="pay-btn" id="payBtn" type="submit">
+            <i class="ph-bold ph-lock-key"></i>
+            <span id="payBtnText">Pay</span>
+          </button>
+          <p class="terms">By completing this purchase you agree to the <a href="terms.html">Terms</a>, <a href="refund.html">Refund Policy</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+          <p class="error" id="error" role="alert"></p>
+        </form>
+        <div class="secure-foot">
+          <i class="ph-bold ph-shield-check"></i>
+          <span>Payments are processed securely by Authorize.Net and PaymentCloud/Kurv. Loki HUD does not store your full card number.</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const BACKEND_URL = "https://d1q4n4qb8q811f.cloudfront.net";
+    const params = new URLSearchParams(window.location.search);
+    const plan = (params.get('plan') || '').toLowerCase();
+    const program = (params.get('program') || 'TFD').toUpperCase();
+    const affiliateCode = params.get('affiliate_code') || '';
+    let config = null;
+    let productKey = '';
+    let currentAttemptId = sessionStorage.getItem('loki_checkout_attempt') || newAttemptId();
+    sessionStorage.setItem('loki_checkout_attempt', currentAttemptId);
+
+    function newAttemptId() {
+      const bytes = new Uint8Array(10);
+      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+      else for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+      return Array.from(bytes).map((byte) => byte.toString(16).padStart(2, '0')).join('');
+    }
+
+    function money(cents) {
+      return '$' + (Number(cents) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function showError(message) {
+      document.getElementById('error').textContent = message || '';
+    }
+
+    function splitName(value) {
+      const parts = String(value || '').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return { firstName: '', lastName: '' };
+      if (parts.length === 1) return { firstName: parts[0], lastName: '' };
+      return { firstName: parts[0], lastName: parts.slice(1).join(' ') };
+    }
+
+    function cardBrandOf(number) {
+      const digits = String(number || '').replace(/\D/g, '');
+      if (/^4/.test(digits)) return 'VISA';
+      if (/^(5[1-5]|2[2-7])/.test(digits)) return 'MC';
+      if (/^3[47]/.test(digits)) return 'AMEX';
+      if (/^6(?:011|5)/.test(digits)) return 'DISCOVER';
+      return 'CARD';
+    }
+
+    async function loadCheckout() {
+      if (plan !== 'basic' && plan !== 'pro') {
+        document.getElementById('loadingPage').innerHTML = '<h1>Checkout unavailable</h1><p>Please choose a plan from the pricing page.</p>';
+        return;
+      }
+      try {
+        const response = await fetch(`${BACKEND_URL}/api/authorize-net/config`, { cache: 'no-store' });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.apiLoginId || !data.publicClientKey) {
+          throw new Error(data.error || 'Card checkout is not available right now.');
+        }
+        config = data;
+        productKey = program === 'TFDMAC' ? `${plan}_mac` : plan;
+        const product = data.products && data.products[productKey];
+        if (!product) throw new Error('That product is not available.');
+        document.getElementById('productName').textContent = product.name;
+        document.getElementById('productDesc').textContent = product.description || '30-day licence delivered instantly.';
+        const features = String(product.description || '').split('•').map((s) => s.trim()).filter(Boolean);
+        const featureList = document.getElementById('features');
+        featureList.innerHTML = '';
+        for (const feature of features) {
+          const li = document.createElement('li');
+          li.innerHTML = '<i class="ph-bold ph-check-circle"></i><span></span>';
+          li.querySelector('span').textContent = feature;
+          featureList.appendChild(li);
+        }
+        document.getElementById('priceText').textContent = money(product.priceCents);
+        document.getElementById('payBtnText').textContent = `Pay ${money(product.priceCents)}`;
+        document.getElementById('loadingPage').hidden = true;
+        document.getElementById('checkoutShell').hidden = false;
+      } catch (error) {
+        document.getElementById('loadingPage').innerHTML = '<h1>Checkout unavailable</h1><p></p>';
+        document.getElementById('loadingPage').querySelector('p').textContent = error.message || 'Please try again.';
+      }
+    }
+
+    function tokenizeCard() {
+      return new Promise((resolve, reject) => {
+        const expiry = document.getElementById('expiry').value.replace(/\s/g, '');
+        const parts = expiry.split('/');
+        const month = (parts[0] || '').padStart(2, '0');
+        const yearValue = (parts[1] || '').trim();
+        const year = yearValue.length === 2 ? `20${yearValue}` : yearValue;
+        const cardData = {
+          cardNumber: document.getElementById('cardNumber').value.replace(/\s/g, ''),
+          month,
+          year,
+          cardCode: document.getElementById('cvv').value.trim(),
+        };
+        if (!window.Accept) {
+          reject(new Error('Card verification did not load. Please refresh and try again.'));
+          return;
+        }
+        Accept.dispatchData({
+          authData: { clientKey: config.publicClientKey, apiLoginID: config.apiLoginId },
+          cardData,
+        }, function(response) {
+          const result = response && response.messages && response.messages.resultCode;
+          if (result === 'Ok' && response.opaqueData) {
+            resolve(response.opaqueData);
+            return;
+          }
+          const message = response && response.messages && response.messages.message && response.messages.message[0] && response.messages.message[0].text;
+          reject(new Error(message || 'Could not verify your card details.'));
+        });
+      });
+    }
+
+    document.getElementById('cardNumber').addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim();
+      document.getElementById('cardBrand').textContent = cardBrandOf(this.value);
+    });
+    document.getElementById('expiry').addEventListener('input', function() {
+      const digits = this.value.replace(/\D/g, '').slice(0, 4);
+      this.value = digits.length > 2 ? `${digits.slice(0, 2)} / ${digits.slice(2)}` : digits;
+    });
+    document.getElementById('cvv').addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '').slice(0, 4);
+    });
+
+    document.getElementById('checkoutForm').addEventListener('submit', async function(event) {
+      event.preventDefault();
+      showError('');
+      const payBtn = document.getElementById('payBtn');
+      const payBtnText = document.getElementById('payBtnText');
+      const originalText = payBtnText.textContent;
+      if (!config) return;
+      if (!this.reportValidity()) return;
+      payBtn.disabled = true;
+      payBtnText.textContent = 'Processing...';
+      try {
+        const opaqueData = await tokenizeCard();
+        const name = splitName(document.getElementById('cardName').value);
+        const payload = {
+          plan,
+          program,
+          affiliate_code: affiliateCode,
+          attemptId: currentAttemptId,
+          email: document.getElementById('email').value.trim(),
+          opaqueData,
+          firstName: name.firstName,
+          lastName: name.lastName,
+          address: document.getElementById('address').value.trim(),
+          city: document.getElementById('city').value.trim(),
+          state: document.getElementById('state').value.trim(),
+          zip: document.getElementById('zip').value.trim(),
+          country: document.getElementById('country').value,
+        };
+        const response = await fetch(`${BACKEND_URL}/api/authorize-net/charge`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await response.json().catch(() => ({}));
+        if (response.ok && data.success && data.orderId) {
+          sessionStorage.removeItem('loki_checkout_attempt');
+          window.location.href = 'success.html?order_id=' + encodeURIComponent(data.orderId);
+          return;
+        }
+        if (response.status === 402) {
+          currentAttemptId = newAttemptId();
+          sessionStorage.setItem('loki_checkout_attempt', currentAttemptId);
+        }
+        showError(data.error || 'Your card was declined. Please try another card.');
+        payBtn.disabled = false;
+        payBtnText.textContent = originalText;
+      } catch (error) {
+        showError(error.message || 'Could not process the payment. Please try again.');
+        payBtn.disabled = false;
+        payBtnText.textContent = originalText;
+      }
+    });
+
+    loadCheckout();
+  </script>
+</body>
+</html>
