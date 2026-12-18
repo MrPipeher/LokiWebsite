@@ -43,5 +43,5 @@ vulnerability-management and change-control requirements above and will apply
 them to the Loki HUD payment page.
 
 **Completed by:** Loki HUD owner  
-**Date:** __________________  
-**Next due:** 12 months after the completion date
+**Date:** 2026-12-18  
+**Next due:** 2027-12-18
