@@ -29,8 +29,9 @@ host:
   changes and removals.
 - Fetches the payment page HTML and compares its SHA-256 with
   `pci/checkout-page.sha256`.
-- Sends an alert to the Loki HUD admin Discord payments webhook on any finding
+- Sends an alert to the Loki HUD server-alerts Discord webhook on any finding
   or monitor failure. The alert path was tested when the monitor was set up.
+  The webhook URL is kept only on the monitoring host, not in this repository.
 - Keeps the run report, HTML snapshot, scriptlock history and log on the
   monitoring host. This repository holds the reviewed baseline and this
   written procedure; the monitoring host has the operating copy.
