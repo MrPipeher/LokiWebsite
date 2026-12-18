@@ -86,9 +86,12 @@ Only the owner has administrative access to the LokiWebsite repository,
 Cloudflare zone, Authorize.Net account, and related TPSP consoles. Access is
 unique to the owner; MFA is required on administrative accounts; strong, unique
 passwords are used. Access is revoked if a credential or device is lost. No
-shared user accounts are used. Automation credentials are limited to the
-owner's authorized tools and are stored only in the protected server
-environment.
+shared user accounts are used. The owner reviews all user, application, system
+and third-party/vendor accounts and their privileges at least every six months
+and records the review in `pci/access-review.md`; the review confirms least
+privilege, removes unused access and records the owner's acknowledgment.
+Automation credentials are limited to the owner's authorized tools and are
+stored only in the protected server environment.
 
 ## 9. Physical security
 
