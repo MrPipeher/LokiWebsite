@@ -104,3 +104,34 @@ The weekly scriptlock/HTML monitor detects unauthorized changes. The owner can
 revoke the OAuth token and SSH access immediately and updates the inventory and
 policy when access changes. The owner enables MFA on the Authorize.Net or Kurv
 portal if the providers offer it.
+
+## Portal field text (255-character cap)
+
+The portal's Explanation fields cap at 255 characters. The submitted text is:
+
+### Q3 — shared/group credentials
+
+- **Constraints:** The AI coding assistant is a non-human tool and cannot have its own interactive account/MFA; it uses the owner's GitHub OAuth token and SSH key. The owner is the only human user. The automation is ongoing, not a one-time exception.
+- **Objective:** The original control requires shared credentials to be used only for a documented, approved, time-limited exception with individual accountability. The objective is to prevent unauthorized shared access and make every action attributable to the owner.
+- **Identified Risk:** A shared automation credential can allow actions without a separate individual identity; if the token/SSH key is compromised, an unauthorized person could act as the owner; persistent access can obscure accountability.
+- **Definition:** The AI is owner-controlled: owner reviews/approves every change; no independent approval; token/SSH revocable; limited to source/order API; actions attributable via GitHub commits/SSH; weekly monitor; access reviewed every six months.
+- **Validation:** On 2026-12-18 the owner confirmed GitHub/Cloudflare TOTP MFA, reviewed the access list, and ran the payment-page monitor clean (4 scripts, HTML hash OK). The AI access/controls are documented and revocable; the owner reviews every change.
+- **Maintenance:** The owner reviews this CCW annually and after changes; the six-month access review revalidates MFA and accounts; the weekly monitor detects unauthorized changes; the token/SSH can be revoked immediately; access is removed when no longer needed.
+
+### Q20 — MFA for all access into the CDE
+
+- **Constraints:** The AI coding assistant cannot perform interactive MFA and accesses the website source and order API with the owner's GitHub OAuth token and SSH key. The owner is the only human user; the owner's GitHub/Cloudflare access uses TOTP MFA.
+- **Objective:** The original control requires MFA for all access into the CDE. The objective is to prevent unauthorized access to the payment page and its management path and ensure only the owner can make changes.
+- **Identified Risk:** If the AI's OAuth token or SSH key is compromised, an unauthorized person could change the website source or order API without an MFA challenge, because the automated access is not an interactive MFA session.
+- **Definition:** Owner GitHub/Cloudflare use TOTP MFA. AI is owner-controlled: reviews/approves every change; no independent approval; token/SSH revocable; limited to source/order API; attributable via commits/SSH; weekly monitor; access reviewed every six months.
+- **Validation:** On 2026-12-18 the owner confirmed GitHub/Cloudflare TOTP MFA, reviewed the access list, and ran the payment-page monitor clean (4 scripts, HTML hash OK). The AI access/controls are documented and revocable; the owner reviews every change.
+- **Maintenance:** The owner reviews this CCW annually and after changes; the six-month access review revalidates MFA and accounts; the weekly monitor detects unauthorized changes; the token/SSH can be revoked immediately; access is removed when no longer needed.
+
+### Q21 — MFA for remote access
+
+- **Constraints:** The AI assistant cannot do interactive MFA and uses the owner's GitHub OAuth token and SSH key. Authorize.Net has no TOTP MFA (password + email PIN); Kurv access is not yet issued. The owner is the only human user; no third-party remote access.
+- **Objective:** The original control requires MFA for all remote access that could access or impact the CDE. The objective is to ensure only the owner's authenticated, accountable access can change the payment page or gateway settings.
+- **Identified Risk:** A compromised AI token/SSH key could permit changes without an MFA challenge; a compromised Authorize.Net credential could change gateway settings; shared automation credentials could reduce accountability.
+- **Definition:** GitHub/Cloudflare use TOTP MFA. AI is owner-controlled: every change reviewed (no independent approval); token/SSH revocable; limited to source/order API; attributable via commits; weekly monitor. Authorize.Net uses a password + email PIN.
+- **Validation:** On 2026-12-18 the owner confirmed GitHub/Cloudflare TOTP MFA, reviewed the access list, and ran the payment-page monitor clean (4 scripts, HTML hash OK). Authorize.Net verification was reviewed; Kurv access pending.
+- **Maintenance:** The owner reviews this CCW annually and after changes; the six-month access review revalidates MFA and accounts; the weekly monitor detects unauthorized changes; the token/SSH can be revoked immediately; MFA is enabled on provider portals when offered.
