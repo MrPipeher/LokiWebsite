@@ -349,6 +349,10 @@
             document.getElementById('successTitle').textContent = 'Upgrade Confirmed!';
             document.getElementById('successSubtitle').textContent = 'Your existing key is now on the longer plan - no reinstall needed.';
           }
+          if (data.topup) {
+            document.getElementById('successTitle').textContent = 'Payment Confirmed!';
+            document.getElementById('successSubtitle').textContent = 'Your extra queries have been added to this licence.';
+          }
           document.getElementById('keyText').innerText = data.key;
           const rawCode = data.passcode || '3636=';
           currentPasscode = rawCode.endsWith('=') ? rawCode : rawCode + '=';
@@ -402,12 +406,7 @@
 
     async function startUpgrade() {
       if (!currentKey || !currentUpgrade) return;
-      const btn = document.getElementById('upgradeBtn');
-      btn.disabled = true;
-      btn.innerText = 'Opening checkout...';
-      alert('Card upgrades are temporarily unavailable while we switch payment providers. Email support@loki.live.');
-      btn.disabled = false;
-      renderUpgrade();
+      window.location.href = 'checkout.html?kind=upgrade&key=' + encodeURIComponent(currentKey);
     }
 
     function downloadKey() {

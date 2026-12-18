@@ -142,7 +142,7 @@
         </div>
         <div class="trust">
           <div><i class="ph-bold ph-lightning"></i> Instant licence delivery on the next screen</div>
-          <div><i class="ph-bold ph-lock-key"></i> Card details are encrypted by Authorize.Net</div>
+          <div><i class="ph-bold ph-lock-key"></i> Card details are encrypted</div>
           <div><i class="ph-bold ph-envelope-simple"></i> Receipt sent to your email</div>
         </div>
       </section>
@@ -170,7 +170,7 @@
                 <input id="expiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" required>
                 <input id="cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" maxlength="4" required>
               </div>
-              <p class="card-caption">Your card number never touches our server.</p>
+
             </div>
           </div>
 
@@ -225,7 +225,7 @@
         </form>
         <div class="secure-foot">
           <i class="ph-bold ph-shield-check"></i>
-          <span>Payments are processed securely by Authorize.Net and PaymentCloud/Kurv. Loki HUD does not store your full card number.</span>
+          <span>Payments are processed securely. Loki HUD does not store your full card number.</span>
         </div>
       </section>
     </div>
@@ -237,10 +237,15 @@
     const plan = (params.get('plan') || '').toLowerCase();
     const program = (params.get('program') || 'TFD').toUpperCase();
     const affiliateCode = params.get('affiliate_code') || '';
+    const kind = (params.get('kind') || 'sale').toLowerCase();
+    const licenseKey = (params.get('key') || '').toLowerCase();
+    const queriesParam = params.get('queries') || '';
+    const isAccessory = kind === 'upgrade' || kind === 'topup';
+    const attemptStorageKey = `loki_checkout_attempt:${kind}:${licenseKey || plan}:${program}`;
     let config = null;
     let productKey = '';
-    let currentAttemptId = sessionStorage.getItem('loki_checkout_attempt') || newAttemptId();
-    sessionStorage.setItem('loki_checkout_attempt', currentAttemptId);
+    let currentAttemptId = sessionStorage.getItem(attemptStorageKey) || newAttemptId();
+    sessionStorage.setItem(attemptStorageKey, currentAttemptId);
 
     function newAttemptId() {
       const bytes = new Uint8Array(10);
@@ -274,7 +279,7 @@
     }
 
     async function loadCheckout() {
-      if (plan !== 'basic' && plan !== 'pro') {
+      if (!isAccessory && plan !== 'basic' && plan !== 'pro') {
         document.getElementById('loadingPage').innerHTML = '<h1>Checkout unavailable</h1><p>Please choose a plan from the pricing page.</p>';
         return;
       }
@@ -285,12 +290,31 @@
           throw new Error(data.error || 'Card checkout is not available right now.');
         }
         config = data;
-        productKey = program === 'TFDMAC' ? `${plan}_mac` : plan;
-        const product = data.products && data.products[productKey];
-        if (!product) throw new Error('That product is not available.');
+
+        let product;
+        let features;
+        if (isAccessory) {
+          if (!licenseKey) throw new Error('Your licence key is missing.');
+          const offerQuery = new URLSearchParams({ kind, key: licenseKey });
+          if (kind === 'topup') offerQuery.set('queries', queriesParam);
+          const offerResponse = await fetch(`${BACKEND_URL}/api/authorize-net/offer?${offerQuery.toString()}`, { cache: 'no-store' });
+          const offer = await offerResponse.json().catch(() => ({}));
+          if (!offerResponse.ok || !offer.amountCents) throw new Error(offer.error || 'That offer is not available.');
+          product = {
+            name: offer.productName,
+            description: offer.description,
+            priceCents: offer.amountCents,
+          };
+          features = Array.isArray(offer.features) ? offer.features : [];
+        } else {
+          productKey = program === 'TFDMAC' ? `${plan}_mac` : plan;
+          product = data.products && data.products[productKey];
+          if (!product) throw new Error('That product is not available.');
+          features = String(product.description || '').split('•').map((s) => s.trim()).filter(Boolean);
+        }
+
         document.getElementById('productName').textContent = product.name;
-        document.getElementById('productDesc').textContent = product.description || '30-day licence delivered instantly.';
-        const features = String(product.description || '').split('•').map((s) => s.trim()).filter(Boolean);
+        document.getElementById('productDesc').textContent = product.description || 'Delivered instantly.';
         const featureList = document.getElementById('features');
         featureList.innerHTML = '';
         for (const feature of features) {
@@ -367,9 +391,7 @@
         const opaqueData = await tokenizeCard();
         const name = splitName(document.getElementById('cardName').value);
         const payload = {
-          plan,
-          program,
-          affiliate_code: affiliateCode,
+          kind,
           attemptId: currentAttemptId,
           email: document.getElementById('email').value.trim(),
           opaqueData,
@@ -381,6 +403,14 @@
           zip: document.getElementById('zip').value.trim(),
           country: document.getElementById('country').value,
         };
+        if (isAccessory) {
+          payload.key = licenseKey;
+          if (kind === 'topup') payload.queries = Number(queriesParam);
+        } else {
+          payload.plan = plan;
+          payload.program = program;
+          payload.affiliate_code = affiliateCode;
+        }
         const response = await fetch(`${BACKEND_URL}/api/authorize-net/charge`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -388,13 +418,13 @@
         });
         const data = await response.json().catch(() => ({}));
         if (response.ok && data.success && data.orderId) {
-          sessionStorage.removeItem('loki_checkout_attempt');
+          sessionStorage.removeItem(attemptStorageKey);
           window.location.href = 'success.html?order_id=' + encodeURIComponent(data.orderId);
           return;
         }
         if (response.status === 402) {
           currentAttemptId = newAttemptId();
-          sessionStorage.setItem('loki_checkout_attempt', currentAttemptId);
+          sessionStorage.setItem(attemptStorageKey, currentAttemptId);
         }
         showError(data.error || 'Your card was declined. Please try another card.');
         payBtn.disabled = false;
