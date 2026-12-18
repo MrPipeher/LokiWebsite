@@ -1,0 +1,61 @@
+# Scriptlock configuration. Documentation: https://github.com/vladimirnizovtsev/scriptlock#configuration
+# Every ${VAR} in a string value is replaced from the environment when the file is loaded;
+# a missing variable is a configuration error that names the variable.
+version: 1
+
+browser:
+  # Playwright channel: "chromium" (the Playwright-managed build, installed with
+  # `scriptlock install-browser`), "chrome" or "msedge". Or set executablePath to a
+  # Chromium-based binary; it overrides channel.
+  channel: chromium
+  headless: true
+  viewport: { width: 1366, height: 900 }
+  # Navigation and step timeout in milliseconds.
+  timeoutMs: 30000
+  # Sent to the profile host and its subdomains only, matched in an allow rule of your bot
+  # management. Add extraHeadersHosts (host globs, or "*") to send them to more hosts. No
+  # stealth patches. The token is never sent to third-party script hosts or provider iframes.
+  # extraHeaders:
+  #   X-Scanner-Token: ${SCRIPTLOCK_SCANNER_TOKEN}
+  # extraHeadersHosts: []
+
+identity:
+  # Query parameters removed before identity is computed, in addition to the built-in
+  # cache busters (v, ver, version, cb, _, t, ts, timestamp, rnd, rand, random, nocache,
+  # cache, h, hash, bust, _t, _v).
+  stripQuery: []
+  # Query parameters kept even if they look like cache busters.
+  keepQuery: []
+  # Replace hash-like path tokens with [hash]: /assets/app.3f9c2a1b.js -> /assets/app.[hash].js
+  collapseHashes: true
+
+scope:
+  # Host globs of payment provider frames, added to the built-ins (Stripe, Adyen, PayPal,
+  # Braintree, Checkout.com, Klarna, Mollie, Square, Google Pay, Apple Pay and others).
+  tpsp: []
+  # Host globs of 3-D Secure / ACS frames, added to the built-ins.
+  threeds: []
+
+# Integrity policy applied by `scriptlock approve` when --integrity is not given.
+integrity:
+  firstParty: strict # host equals the main-frame host or a subdomain of it
+  thirdParty: track # everything else; body changes are recorded, never fail
+  inline: structural # literals are masked, code shape is enforced
+  eval: structural
+
+profiles:
+  # Manifest: scriptlock.lock.yaml. Stop at the rendered payment form; never submit a card.
+  default:
+    url: "https://loki.live/checkout.html?plan=basic&program=TFD"
+    # Optional flow: a list of steps (goto, click, fill, select, waitFor, wait, press,
+    # screenshot) or the path of a module exporting `default async (page) => void`.
+    # steps:
+    #   - goto: /checkout
+    #   - waitFor: "#payment-element iframe"
+    # load is the default. networkidle waits for two seconds of network silence, which many
+    # real storefronts never reach (analytics beacons, long polling, ads), so it times out.
+    # Raise settleMs instead when tags load late.
+    wait: load # load | domcontentloaded | networkidle | commit
+    settleMs: 3000 # idle time after the last step, to catch late tags
+    runs: 1 # scans unioned per run; absence must hold in all runs
+    history: false # keep snapshots and diffs under .scriptlock/history/default/

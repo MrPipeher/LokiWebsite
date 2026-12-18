@@ -1,0 +1,69 @@
+version: 1
+profile: default
+url: https://loki.live/checkout.html?plan=basic&program=TFD
+headers:
+  policy: strict
+  values: {}
+frames: []
+scripts:
+  - id: https://js.authorize.net/v1/Accept.js
+    kind: external
+    scope: merchant
+    integrity: strict
+    integrityMethod: hash-strict
+    sha256: 9f4501c6e024ec5ecc8ec86d5a09b9e603e226ab83149c8f481708bffcbd3f8e
+    structuralHash: f259b3ddef596f99c79ef6f74645e681b40eda364955f9ddd1974c2379369d52
+    owner: Loki HUD
+    category: payment
+    justification: Authorize.Net Accept.js card tokenization library required for checkout
+    approvedBy: MrPipeher
+    approvedAt: 2026-12-18
+  - id: https://js.authorize.net/v1/AcceptCore.js
+    kind: external
+    scope: merchant
+    integrity: strict
+    integrityMethod: hash-strict
+    sha256: 79ec52f0ce86fb27c47d1f860ba62d34ad5fe6cd3778ee0952ac698f52096e81
+    structuralHash: 3db0136fd4f5fb5ff3679831470b1c195d8e899e58e4bda98a086003761745f2
+    owner: Loki HUD
+    category: payment
+    justification: Authorize.Net Accept.js core library dynamically loaded by Accept.js
+    approvedBy: MrPipeher
+    approvedAt: 2026-12-18
+  - id: https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
+    kind: external
+    scope: merchant
+    integrity: strict
+    integrityMethod: hash-strict
+    sha256: 637381256384554e1cc3309a62fb238a51b83e7f10b2a56d8ba15dbc73ca762e
+    structuralHash: 718ede6b72ce8b27256fd3b7223d5c2b8b20dddfb3b604828185318eec965dc5
+    owner: Loki HUD
+    category: analytics
+    justification: Cloudflare Web Analytics beacon injected by the Cloudflare proxy; under review for removal from the payment page
+    approvedBy: MrPipeher
+    approvedAt: 2026-12-18
+  - id: https://unpkg.com/@phosphor-icons/web
+    kind: external
+    scope: merchant
+    integrity: strict
+    integrityMethod: hash-strict
+    sha256: 9fe1425df909edc1264eaabb2746b21fcdc05f124e1e45515031a19e7a97baef
+    structuralHash: e7c5da2c6209a4a44ec357fac1fddf7ca056c6db16df8b8635941f39179a0da5
+    owner: Loki HUD
+    category: functional
+    justification: Phosphor icon library used by the checkout UI
+    approvedBy: MrPipeher
+    approvedAt: 2026-12-18
+  - id: inline:https://loki.live:e2e64d91140af77c
+    kind: inline
+    scope: merchant
+    integrity: strict
+    integrityMethod: hash-strict
+    sha256: 76281ed77460e70656c53ee0e7a1171dad0132d45424f4109afff14849776341
+    structuralHash: e2e64d91140af77c60e752483b03e4b667ae569dfaf64a3d1a7b84fd69a5aff2
+    owner: Loki HUD
+    category: payment
+    justification: "Checkout page logic: renders the plan, fetches gateway config, and submits the Accept.js nonce"
+    approvedBy: MrPipeher
+    approvedAt: 2026-12-18
+ignore: []
