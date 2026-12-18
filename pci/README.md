@@ -2,7 +2,7 @@
 
 This folder supports the PCI DSS controls for the payment page at
 https://loki.live/checkout.html while the checkout uses the self-hosted
-Accept.js form (SAQ A-EP).
+Accept.js form (SAQ A-EP). The overall policy is in `pci/pci-policy.md`.
 
 ## Scope
 

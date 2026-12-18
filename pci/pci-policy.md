@@ -1,0 +1,124 @@
+# Loki HUD Payment Card Data Security Policy
+
+**Effective:** 2026-12-18  
+**Owner:** Loki HUD (sole proprietor)  
+**Review:** annually, and whenever the payment environment changes
+
+## 1. Purpose and scope
+
+This policy covers Loki HUD's e-commerce payment page at
+https://loki.live/checkout.html and the third-party services that support it.
+Loki HUD uses the self-hosted Authorize.Net Accept.js payment form (SAQ A-EP).
+The payment page is a static site hosted by GitHub Pages behind Cloudflare.
+The customer enters card data in their browser; Accept.js tokenizes it and
+sends it directly to Authorize.Net. Card data never reaches Loki HUD servers.
+
+Loki HUD does not store, process, or transmit account data (cardholder data or
+sensitive authentication data) electronically or on paper. Order and licence
+records are not account data.
+
+TPSPs: GitHub Pages (web hosting), Cloudflare (CDN/DNS/TLS), Authorize.Net /
+CyberSource (payment gateway), and Kurv / PaymentCloud (merchant processor).
+The owner reviews the TPSP PCI DSS attestations at least annually and before
+material changes. The TPSPs are responsible for the controls they provide.
+
+## 2. Network security
+
+Loki HUD does not operate network security controls, internal networks,
+wireless networks, or CDE-connected devices; those controls are provided by
+GitHub Pages and Cloudflare. No merchant-managed network components are in the
+SAQ A-EP scope. The website is static; the owner makes no network connection
+changes to the CDE.
+
+## 3. Secure configuration
+
+Loki HUD does not manage operating systems, services, daemons, vendor accounts,
+or system configurations for the CDE; these are TPSP responsibilities. The
+owner manages only the static site source. Default accounts on TPSP services
+are not used by Loki HUD; the owner's service accounts use unique credentials
+and MFA.
+
+## 4. Stored account data
+
+No account data or sensitive authentication data is stored on Loki HUD systems,
+premises, or paper. Accept.js sends card data directly to Authorize.Net; the
+merchant server receives only an opaque payment token, not account data. Loki
+HUD retains no cardholder data or SAD.
+
+## 5. Cryptography in transit
+
+The payment page and all payment scripts are delivered over HTTPS (TLS 1.2 or
+later). Browsers validate the TPSP certificates; GitHub Pages, Cloudflare, and
+Authorize.Net maintain valid certificates and disable insecure protocol
+versions. Card data is transmitted by Accept.js from the customer's browser to
+Authorize.Net over HTTPS. Loki HUD does not send PAN or SAD by email, chat,
+SMS, or other end-user messaging. The owner reviews TPSP attestations and the
+payment page's TLS configuration at least annually.
+
+## 6. Malicious software
+
+The CDE is hosted by TPSPs; Loki HUD does not operate servers in the CDE. The
+owner's administrative endpoints are kept on supported operating systems with
+automatic updates and built-in anti-malware/firewall protection. Administrative
+access is limited to the owner. No card data is stored on these endpoints.
+
+## 7. Secure development and change control
+
+Website changes are committed to the LokiWebsite repository. Changes that
+affect the payment page (`checkout.html`), its scripts, or the script inventory
+are reviewed by the owner. The payment-page script inventory and HTML hash
+baseline are updated in the same change as any approved modification. The
+weekly payment page monitor (`pci/README.md`) detects unapproved script,
+header, or HTML changes and alerts the server-alerts Discord webhook.
+Vulnerabilities in TPSP services are addressed by the TPSP; the owner applies
+website changes promptly.
+
+## 8. Access control
+
+Only the owner has administrative access to the LokiWebsite repository,
+Cloudflare zone, Authorize.Net account, and related TPSP consoles. Access is
+unique to the owner; MFA is required on administrative accounts; strong, unique
+passwords are used. Access is revoked if a credential or device is lost. No
+shared user accounts are used. Automation credentials are limited to the
+owner's authorized tools and are stored only in the protected server
+environment.
+
+## 9. Physical security
+
+Loki HUD stores no account data on paper or electronic media at its premises.
+Card data is handled by TPSPs under their PCI DSS controls. No merchant
+physical media containing account data exists.
+
+## 10. Logging and monitoring
+
+The weekly payment-page monitor records scripts, security headers, and the HTML
+hash on the monitoring host and alerts the server-alerts Discord webhook when
+it detects a change or failure. The owner reviews alerts. TPSPs provide
+hosting and gateway logs. No card data is logged by Loki HUD.
+
+## 11. Testing
+
+The payment page is monitored at least weekly for script and tamper changes.
+Loki HUD obtains external vulnerability scans of the payment page from a PCI
+SSC Approved Scanning Vendor at least quarterly, retains the reports, and
+remediates and rescans identified vulnerabilities. The owner reviews the
+results and the annual TPSP attestations.
+
+## 12. Information security program
+
+The owner performs an annual risk assessment of the payment page and TPSP
+relationships, reviews this policy at least annually or after a material
+change, and maintains incident response procedures. If a payment-page
+compromise is suspected, the owner follows the response procedure in
+`pci/README.md`, preserves logs and reports, contacts the affected TPSPs
+(GitHub, Cloudflare, Authorize.Net / Kurv), and documents the incident.
+Security awareness for the sole proprietor includes phishing, credential
+protection, and payment-page tampering. The owner is responsible for all roles
+in this policy.
+
+## 13. Policy review
+
+This policy is effective on the date above. The owner reviews it at least
+annually and after any significant change to the payment page, hosting,
+gateway, or TPSP relationships. The current version is kept in the LokiWebsite
+repository at `pci/pci-policy.md`.
