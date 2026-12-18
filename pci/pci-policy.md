@@ -121,10 +121,17 @@ approval and hard-copy destruction procedures do not apply.
 
 ## 10. Logging and monitoring
 
-The weekly payment-page monitor records scripts, security headers, and the HTML
-hash on the monitoring host and alerts the server-alerts Discord webhook when
-it detects a change or failure. The owner reviews alerts. TPSPs provide
-hosting and gateway logs. No card data is logged by Loki HUD.
+The CDE is the payment page hosted by GitHub Pages and served through
+Cloudflare. Loki HUD does not operate system components in the CDE; the TPSPs
+provide audit logging, log protection, retention, time synchronization and
+review for their systems under their PCI DSS attestations. No account data is
+logged by Loki HUD.
+
+The weekly payment-page monitor records scripts, security headers and the HTML
+hash on the monitoring host and alerts the server-alerts Discord webhook when it
+detects a change or failure; the owner reviews alerts. That monitor is a
+separate change-detection control under Requirement 11.6.1, not an audit-log
+review.
 
 ## 11. Testing
 
