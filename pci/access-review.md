@@ -10,12 +10,12 @@ the order API.
 
 | Account / credential | Access | MFA / credential state | Status |
 |---|---|---|---|
-| GitHub owner (`MrPipeher`) | Admin; LokiWebsite repository | Owner to confirm 2FA | Owner-only; approved |
-| GitHub OAuth app / authorized AI assistant | Repository write via the owner's OAuth token | Owner controls; revoke if not needed | Authorized automation; no independent approval |
-| Cloudflare account | Admin; `loki.live` zone | Owner to confirm 2FA | Owner-only; approved |
+| GitHub owner (`MrPipeher`) | Admin; LokiWebsite repository | MFA on (TOTP, Google Authenticator) | Owner-only; approved |
+| GitHub OAuth app / authorized AI assistant | Repository write via the owner's OAuth token | Owner controls; revoke if not needed | Authorized automation under `pci/ai-automation-ccw.md`; no independent approval |
+| Cloudflare account | Admin; `loki.live` zone | MFA on (TOTP, Google Authenticator) | Owner-only; approved |
 | Cloudflare API token (server) | Zone read-only | Stored in the protected server `.env` | Authorized; read-only, least privilege |
-| Authorize.Net account | Admin; gateway and API credentials | Owner to confirm MFA | Owner-only; approved |
-| Kurv / PaymentCloud merchant portal | Merchant account | Owner to confirm MFA | Owner-only; access pending / approved |
+| Authorize.Net account | Admin; gateway and API credentials | TPSP portal; login + email verification PIN; no TOTP toggle | Owner-only; outside the CDE |
+| Kurv / PaymentCloud merchant portal | Merchant account | TPSP portal; owner login not received yet | Owner-only; follow up with Kurv |
 | Lab server (`co-skip-server`) | SSH; order API; Docker; `.env` | SSH key; owner and authorized AI tool | Owner-only; authorized |
 | Server `.env` service keys | Authorize.Net, Cloudflare, Resend, Discord, AWS and other service credentials | Owner-only; rotate if exposed | Authorized for each service's purpose |
 | Legacy Paddle / Stripe accounts | Old payment accounts, not used for current sales | Owner to close when eligible | No current payment or card-data flows |
@@ -26,8 +26,8 @@ the order API.
 - No shared user accounts; the owner is the only human administrator.
 - Automation is limited to the owner's authorized tools; the GitHub OAuth token
   and server SSH access can be revoked by the owner.
-- Confirm MFA on GitHub, Cloudflare, Authorize.Net and the Kurv/PaymentCloud
-  portal.
+- MFA is confirmed on GitHub and Cloudflare (TOTP). Authorize.Net and
+  Kurv/PaymentCloud are TPSP portals; follow up on the Kurv portal access.
 - Close the legacy Paddle/Stripe accounts when they are eligible.
 - Remove any unused token or credential found during the review.
 

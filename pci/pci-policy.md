@@ -82,16 +82,31 @@ addressed by the TPSP.
 
 ## 8. Access control
 
-Only the owner has administrative access to the LokiWebsite repository,
-Cloudflare zone, Authorize.Net account, and related TPSP consoles. Access is
-unique to the owner; MFA is required on administrative accounts; strong, unique
-passwords are used. Access is revoked if a credential or device is lost. No
-shared user accounts are used. The owner reviews all user, application, system
-and third-party/vendor accounts and their privileges at least every six months
-and records the review in `pci/access-review.md`; the review confirms least
-privilege, removes unused access and records the owner's acknowledgment.
-Automation credentials are limited to the owner's authorized tools and are
-stored only in the protected server environment.
+Only the owner has administrative access to the LokiWebsite repository and
+Cloudflare zone, which are the CDE management path. Access is unique to the
+owner. MFA is enabled on the owner's GitHub and Cloudflare accounts using TOTP
+(Google Authenticator); the owner is the only authorized user. Strong, unique
+passwords/passphrases are used and are not reused; authentication factors are
+not shared; if a factor is suspected of compromise it is changed immediately
+and reported. The owner uses a password manager to generate and protect
+authentication factors. Access is revoked if a credential or device is lost.
+No shared user accounts are used.
+
+The Authorize.Net and Kurv/PaymentCloud portals are TPSP systems outside the
+CDE. Their authentication is managed by those providers; Authorize.Net uses
+login plus an email verification PIN, and Kurv merchant-portal access is being
+arranged. The owner uses the verification offered and enables MFA where the
+provider supports it.
+
+The owner's AI assistant is an authorized automation tool, not a separate user.
+It uses the owner's GitHub OAuth token and SSH key under the compensating
+control in `pci/ai-automation-ccw.md`: the owner reviews and approves every
+change, the tool has no independent approval authority, the token and SSH key
+are revocable, and all actions are attributable to the owner. The owner reviews
+all user, application, system and third-party/vendor accounts and their
+privileges at least every six months and records the review in
+`pci/access-review.md`. Automation credentials are limited to the owner's
+authorized tools and are stored only in the protected server environment.
 
 ## 9. Physical security
 
