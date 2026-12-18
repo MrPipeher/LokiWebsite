@@ -10,9 +10,8 @@ Accept.js form (SAQ A-EP). The overall policy is in `pci/pci-policy.md`.
   the same script set applies to the other plan variants).
 - Site hosting/CDN: GitHub Pages behind Cloudflare.
 - Payment scripts: Authorize.Net `Accept.js` and the `AcceptCore.js` it loads.
-- Other scripts on the page: Phosphor icons from unpkg; a Cloudflare Web
-  Analytics beacon injected by the Cloudflare edge. The beacon is not required
-  for payment and is under review for removal.
+- Other scripts on the page: Phosphor icons from unpkg. A Cloudflare Web
+  Analytics beacon was disabled and removed on 2026-12-18.
 - The authoritative inventory is `scriptlock.lock.yaml` in the repository root.
   Every entry records an owner, business/technical justification, integrity
   method, approver and date.

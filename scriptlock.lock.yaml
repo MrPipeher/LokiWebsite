@@ -30,18 +30,6 @@ scripts:
     justification: Authorize.Net Accept.js core library dynamically loaded by Accept.js
     approvedBy: MrPipeher
     approvedAt: 2026-12-18
-  - id: https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
-    kind: external
-    scope: merchant
-    integrity: strict
-    integrityMethod: hash-strict
-    sha256: 637381256384554e1cc3309a62fb238a51b83e7f10b2a56d8ba15dbc73ca762e
-    structuralHash: 718ede6b72ce8b27256fd3b7223d5c2b8b20dddfb3b604828185318eec965dc5
-    owner: Loki HUD
-    category: analytics
-    justification: Cloudflare Web Analytics beacon injected by the Cloudflare proxy; under review for removal from the payment page
-    approvedBy: MrPipeher
-    approvedAt: 2026-12-18
   - id: https://unpkg.com/@phosphor-icons/web
     kind: external
     scope: merchant
