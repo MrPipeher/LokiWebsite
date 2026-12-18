@@ -898,37 +898,12 @@
       }
 
       const savedRef = localStorage.getItem('loki_affiliate_ref') || '';
-      try {
-        const response = await fetch(`${BACKEND_URL}/api/authorize-net/create-checkout`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            plan: basePlan,
-            program: selectedPlatform === 'mac' ? 'TFDMAC' : 'TFD',
-            affiliate_code: savedRef
-          })
-        });
-        const data = await response.json().catch(function() { return {}; });
-        if (!response.ok || !data.token || !data.action) {
-          throw new Error(data.error || 'Checkout is not available right now.');
-        }
-        const form = document.createElement('form');
-        form.method = 'POST';
-        form.action = data.action;
-        form.style.display = 'none';
-        const token = document.createElement('input');
-        token.type = 'hidden';
-        token.name = 'token';
-        token.value = data.token;
-        form.appendChild(token);
-        document.body.appendChild(form);
-        form.submit();
-      } catch (err) {
-        console.error("Checkout error:", err);
-        alert(err.message || "Failed to open checkout. Please try again.");
-        agreeBtn.disabled = false;
-        agreeBtn.innerHTML = '<i class="ph-bold ph-arrow-right"></i> Continue to Checkout';
-      }
+      const params = new URLSearchParams({
+        plan: basePlan,
+        program: selectedPlatform === 'mac' ? 'TFDMAC' : 'TFD',
+        affiliate_code: savedRef
+      });
+      window.location.href = 'checkout.html?' + params.toString();
     }
 
     // Simulator Logic

@@ -71,9 +71,9 @@
     .card-shell { background: #070b12; border: 1px solid var(--line-strong); border-radius: 12px; padding: 2px 13px; margin-bottom: 14px; }
     .card-shell .card-top { display: flex; align-items: center; gap: 10px; }
     .card-shell input { border: 0; background: transparent; box-shadow: none !important; padding-left: 0; }
-    .card-shell .card-top input { flex: 1; }
+    .card-shell .card-top input { flex: 1; min-width: 0; }
     .card-shell .card-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 1px solid var(--line); padding-top: 10px; margin-bottom: 12px; }
-    .card-shell .card-bottom input { border: 0; background: transparent; box-shadow: none !important; padding-left: 0; }
+    .card-shell .card-bottom input { border: 0; background: transparent; box-shadow: none !important; padding-left: 0; min-width: 0; }
     .card-brand { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; min-width: 46px; text-align: right; font-weight: 700; }
     .card-caption { color: var(--muted); font-size: 11px; margin: 8px 0 0; }
     .pay-btn { width: 100%; border: 0; border-radius: 12px; padding: 15px 18px; background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #111827; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 9px; margin-top: 6px; box-shadow: 0 12px 30px rgba(245, 158, 11, 0.16); transition: filter 0.18s, transform 0.18s; }
@@ -95,9 +95,20 @@
       .topbar { padding: 18px 18px; }
       .shell { padding: 0 18px; margin-top: 12px; }
       .summary, .payment { padding: 22px; border-radius: 18px; }
+      .summary h1 { font-size: 24px; }
+      .price { font-size: 28px; }
       .row, .row-3 { grid-template-columns: 1fr; }
       .price-box { align-items: flex-start; flex-direction: column; }
       .price-note { text-align: left; }
+      input, select { font-size: 16px; }
+      .pay-btn { font-size: 16px; }
+    }
+    @media (max-width: 380px) {
+      .topbar { padding: 14px 14px; }
+      .shell { padding: 0 14px; }
+      .summary, .payment { padding: 18px; }
+      .summary h1 { font-size: 22px; }
+      .price { font-size: 26px; }
     }
   </style>
 </head>
