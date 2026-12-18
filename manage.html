@@ -219,7 +219,8 @@
 
     <div class="card">
       <h1>Manage License</h1>
-      <p class="sub">Paste your license key to see its status, download it again, or upgrade it. No account needed - your key is your license.</p>
+      <p class="sub">Paste your license key to see its status or download it again. No account needed - your key is your license.</p>
+      <div class="topup-notice" style="margin: 12px 0; border: 1px solid rgba(251,191,36,0.35); background: rgba(251,191,36,0.08); padding: 10px 12px; border-radius: 10px; color: #fbbf24; font-size: 0.85rem; line-height: 1.5;">Card top-ups and upgrades are temporarily unavailable while we finish switching payment providers. Your existing license keeps working. Email support@loki.live and we will help.</div>
 
       <div class="key-row">
         <input id="keyInput" type="text" spellcheck="false" autocomplete="off" placeholder="Paste your 32-character key" aria-label="License key">
@@ -408,6 +409,8 @@
         box.hidden = true;
       }
       renderTopup(data);
+      document.getElementById('upgradeBox').hidden = true;
+      document.getElementById('topupBox').hidden = true;
     }
 
     function renderTopup(data) {
@@ -458,18 +461,7 @@
       const btn = document.getElementById('topupBtn');
       btn.disabled = true;
       btn.textContent = 'Opening checkout...';
-      try {
-        const response = await fetch(`${BACKEND_URL}/api/paddle/create-topup-session`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: document.getElementById('keyInput').value.trim(), queries }),
-        });
-        const data = await response.json();
-        if (data.url) { window.location.href = data.url; return; }
-        errorLine.textContent = data.error || 'Could not start the top-up.';
-      } catch (_) {
-        errorLine.textContent = 'Could not start the top-up. Try again.';
-      }
+      errorLine.textContent = 'Card top-ups are temporarily unavailable while we switch payment providers. Email support@loki.live.';
       btn.disabled = false;
       btn.textContent = 'Buy queries';
     }
@@ -479,18 +471,7 @@
       const btn = document.getElementById('upgradeBtn');
       btn.disabled = true;
       btn.textContent = 'Opening checkout...';
-      try {
-        const response = await fetch(`${BACKEND_URL}/api/paddle/create-upgrade-session`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: document.getElementById('keyInput').value.trim() }),
-        });
-        const data = await response.json();
-        if (data.url) { window.location.href = data.url; return; }
-        document.getElementById('errorLine').textContent = data.error || 'Could not start the upgrade.';
-      } catch (_) {
-        document.getElementById('errorLine').textContent = 'Could not start the upgrade. Try again.';
-      }
+      document.getElementById('errorLine').textContent = 'Card upgrades are temporarily unavailable while we switch payment providers. Email support@loki.live.';
       btn.disabled = false;
       if (current && current.upgrade) btn.textContent = `Upgrade - $${(current.upgrade.priceCents / 100).toFixed(0)}`;
     }
@@ -508,7 +489,7 @@
         `Status: ${licence.status}`,
         `Expires: ${formatExpiry(licence)}`,
         '',
-        'Manage or upgrade this license:',
+        'Manage this license:',
         'https://loki.live/manage',
         '',
         'Windows install help:',

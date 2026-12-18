@@ -13,7 +13,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
-  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 
   <link rel="stylesheet" href="style.css?v=20261214ad" />
   <link rel="stylesheet" href="ui-fixes.css?v=20261214b" />
@@ -690,8 +689,6 @@
 
     // Prices and limits come from the server; the static numbers below are the no-JS fallback.
     let livePricing = {};
-    let paddleConfig = null;
-    let paddleInitialized = false;
 
     async function loadLivePricing() {
       try {
@@ -704,31 +701,6 @@
         }
       } catch (error) {
         console.warn('Live pricing unavailable; using fallback prices.');
-      }
-    }
-
-    async function loadPaddleConfig() {
-      try {
-        const response = await fetch(`${BACKEND_URL}/api/paddle/config`);
-        const data = await response.json();
-        if (!response.ok || !data.clientToken || !data.prices) throw new Error('Paddle checkout is not configured');
-        if (!window.Paddle) throw new Error('Paddle.js failed to load');
-        if (!paddleInitialized) {
-          if (data.environment === 'sandbox') Paddle.Environment.set('sandbox');
-          Paddle.Initialize({
-            token: data.clientToken,
-            eventCallback: function(event) {
-              if (event && event.name === 'checkout.completed' && event.data && event.data.transaction_id) {
-                window.location.href = 'paddle-success.html?transaction_id=' + encodeURIComponent(event.data.transaction_id);
-              }
-            }
-          });
-          paddleInitialized = true;
-        }
-        paddleConfig = data;
-      } catch (error) {
-        console.warn('Paddle checkout unavailable:', error.message);
-        paddleConfig = null;
       }
     }
 
@@ -906,28 +878,6 @@
       });
     });
 
-    // The webhook arrives from Paddle, not the buyer, so the server records the buyer's address
-    // when checkout is about to open. The browser only carries the opaque reference through
-    // Paddle customData. If the request fails the checkout still opens; the alert says unknown.
-    async function createCheckoutReference() {
-      const controller = new AbortController();
-      const timer = setTimeout(function() { controller.abort(); }, 4000);
-      try {
-        const response = await fetch(`${BACKEND_URL}/api/paddle/checkout-ref`, {
-          method: 'POST',
-          signal: controller.signal,
-          cache: 'no-store'
-        });
-        if (!response.ok) return '';
-        const data = await response.json();
-        return data && typeof data.reference === 'string' ? data.reference : '';
-      } catch (error) {
-        return '';
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
     // Checkout execution
     async function confirmPurchase() {
       if (!pendingCheckoutDuration) return;
@@ -948,35 +898,34 @@
       }
 
       const savedRef = localStorage.getItem('loki_affiliate_ref') || '';
-      if (!paddleConfig) await loadPaddleConfig();
-      if (!paddleConfig || !window.Paddle) {
-        alert("Checkout is not available right now. Please try again in a moment.");
-        agreeBtn.disabled = false;
-        agreeBtn.innerHTML = '<i class="ph-bold ph-arrow-right"></i> Continue to Checkout';
-        return;
-      }
-
       try {
-        const checkoutRef = await createCheckoutReference();
-        Paddle.Checkout.open({
-          items: [{ priceId: paddleConfig.prices[basePlan], quantity: 1 }],
-          customData: {
+        const response = await fetch(`${BACKEND_URL}/api/authorize-net/create-checkout`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
             plan: basePlan,
             program: selectedPlatform === 'mac' ? 'TFDMAC' : 'TFD',
-            duration: '30days',
-            source: 'website_checkout',
-            affiliate_code: savedRef,
-            checkout_ref: checkoutRef
-          },
-          settings: { displayMode: 'overlay', theme: 'dark', locale: 'en' }
+            affiliate_code: savedRef
+          })
         });
-        setTimeout(function() {
-          agreeBtn.disabled = false;
-          agreeBtn.innerHTML = '<i class="ph-bold ph-arrow-right"></i> Continue to Checkout';
-        }, 900);
+        const data = await response.json().catch(function() { return {}; });
+        if (!response.ok || !data.token || !data.action) {
+          throw new Error(data.error || 'Checkout is not available right now.');
+        }
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = data.action;
+        form.style.display = 'none';
+        const token = document.createElement('input');
+        token.type = 'hidden';
+        token.name = 'token';
+        token.value = data.token;
+        form.appendChild(token);
+        document.body.appendChild(form);
+        form.submit();
       } catch (err) {
-        console.error("Paddle checkout error:", err);
-        alert("Failed to open checkout. Please try again.");
+        console.error("Checkout error:", err);
+        alert(err.message || "Failed to open checkout. Please try again.");
         agreeBtn.disabled = false;
         agreeBtn.innerHTML = '<i class="ph-bold ph-arrow-right"></i> Continue to Checkout';
       }
@@ -1282,7 +1231,6 @@
     })();
     setPlatform(detectPlatform());
     loadLivePricing();
-    loadPaddleConfig();
   </script>
 
   <script>
