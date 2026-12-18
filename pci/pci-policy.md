@@ -110,9 +110,14 @@ authorized tools and are stored only in the protected server environment.
 
 ## 9. Physical security
 
+The CDE is the payment page hosted by GitHub Pages and served through
+Cloudflare. The merchant operates no facility housing CDE systems; the TPSPs
+control physical entry to their data centers under their PCI DSS attestations.
 Loki HUD stores no account data on paper or electronic media at its premises.
-Card data is handled by TPSPs under their PCI DSS controls. No merchant
-physical media containing account data exists.
+Card data is tokenized in the customer's browser by Authorize.Net Accept.js and
+never stored by the merchant. No merchant physical media containing account
+data exists, so media classification, courier/offsite transfer, backup,
+approval and hard-copy destruction procedures do not apply.
 
 ## 10. Logging and monitoring
 
