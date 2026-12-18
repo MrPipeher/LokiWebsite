@@ -151,14 +151,28 @@ attestations.
 
 The owner performs an annual risk assessment of the payment page and TPSP
 relationships, reviews this policy at least annually or after a material
-change, and maintains incident response procedures. If a payment-page
-compromise is suspected, the owner follows the response procedure in
-`pci/README.md`, preserves logs and reports, contacts the affected TPSPs
-(GitHub, Cloudflare, Authorize.Net / Kurv), and documents the incident.
-Security awareness for the sole proprietor includes phishing, credential
-protection, and payment-page tampering. The owner completes the secure
-development training in `pci/training.md` at least annually. The owner is
-responsible for all roles in this policy.
+change, assigns responsibility for information security to the owner (the
+executive for this sole proprietorship), and maintains the supporting programs.
+
+- **Incident response:** the plan is `pci/incident-response.md`. The owner is
+  the incident response lead and is available 24/7; the plan covers roles,
+  containment, notification of the TPSPs and the acquirer, business recovery,
+  backups, legal reporting and the payment brands' procedures.
+- **Security awareness:** the program is `pci/security-awareness.md`; the owner
+  completes annual training covering phishing, social engineering, credential
+  protection, payment-page tampering and incident reporting. The owner also
+  completes the secure development training in `pci/training.md` annually.
+- **TPSP management:** `pci/tpsp-management.md` contains the TPSP list, written
+  agreements, due-diligence process, annual PCI DSS attestation review and the
+  requirement responsibility matrix. The owner obtains and reviews each TPSP's
+  current AOC at least annually.
+
+No PCI DSS requirement with a flexible frequency currently applies to the
+merchant's in-scope controls: the payment-page change-detection monitor uses
+the fixed at-least-weekly option, and the TPSP-managed controls are not operated
+by Loki HUD. If a flexible option is used in the future, the owner will prepare
+a targeted risk analysis under Requirement 12.3.1. The owner is responsible for
+all roles in this policy.
 
 ## 13. Policy review
 
