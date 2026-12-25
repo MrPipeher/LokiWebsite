@@ -2486,7 +2486,6 @@ html.lb-open body { overflow: hidden; }
 
 @media (max-width: 560px) {
   .nav-container { padding: 0 16px; }
-  .nav-discord-cta { display: none; }
   .nav-cta .btn { padding: 10px 14px; }
   .brand-badge { display: none; }
   .pricing-card { padding: 28px 22px; }
@@ -3871,4 +3870,98 @@ html.lb-open body { overflow: hidden; }
     text-align: center;
   }
   .os-toggle-btn .os-tag { margin-left: 0; }
+}
+
+@media (max-width: 560px) {
+  /* Keep the Community button visible at the top of the mobile header. */
+  .nav-cta .btn.nav-discord-cta {
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+    font-size: 1.05rem;
+    justify-content: center;
+  }
+  .nav-cta .btn.nav-discord-cta .nav-community-label { display: none; }
+}
+
+@media (max-width: 340px) {
+  .nav-cta .btn.nav-discord-cta { display: none; }
+}
+
+/* ==========================================================================
+   HOMEPAGE COMMUNITY BAND
+   Sits beneath the plan cards so the Discord link is easy to find from pricing.
+   ========================================================================== */
+.community-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 980px;
+  margin: 0 auto 32px;
+  padding: 28px 32px;
+  border: 1px solid rgba(88, 101, 242, 0.30);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at top right, rgba(88, 101, 242, 0.18), transparent 55%),
+    rgba(18, 24, 38, 0.66);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+}
+.community-band-copy {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.community-band-icon {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(88, 101, 242, 0.40);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(88, 101, 242, 0.34), rgba(88, 101, 242, 0.12));
+  color: #ffffff;
+  font-size: 1.55rem;
+}
+.community-band-text { min-width: 0; }
+.community-band-kicker {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a5b4fc;
+}
+.community-band h3 {
+  margin-bottom: 4px;
+  font-size: 1.25rem;
+}
+.community-band p {
+  max-width: 500px;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.community-band .btn { flex: 0 0 auto; }
+
+@media (max-width: 768px) {
+  .community-band {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding: 24px 20px;
+  }
+  .community-band-copy { align-items: flex-start; gap: 14px; }
+  .community-band-icon {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    font-size: 1.35rem;
+  }
+  .community-band .btn { width: 100%; }
 }
