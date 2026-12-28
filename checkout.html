@@ -407,6 +407,7 @@
         updatePrice();
         document.getElementById('loadingPage').hidden = true;
         document.getElementById('checkoutShell').hidden = false;
+        if (!isAccessory && promoParam && emailParam) applyPromoCode();
       } catch (error) {
         document.getElementById('loadingPage').innerHTML = '<h1>Checkout unavailable</h1><p></p>';
         document.getElementById('loadingPage').querySelector('p').textContent = error.message || 'Please try again.';
