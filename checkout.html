@@ -110,6 +110,14 @@
       .summary h1 { font-size: 22px; }
       .price { font-size: 26px; }
     }
+
+    .promo-row { display: flex; gap: 8px; align-items: stretch; }
+    .promo-row input { flex: 1 1 auto; min-width: 0; text-transform: uppercase; }
+    #applyPromo { border: 1px solid #334155; background: #1e293b; color: #f8fafc; border-radius: 10px; padding: 0 16px; font-weight: 700; cursor: pointer; }
+    #applyPromo:disabled { opacity: .6; cursor: wait; }
+    .promo-status { margin-top: 6px; font-size: 12px; color: #94a3b8; min-height: 16px; }
+    .promo-status.ok { color: #86efac; }
+    .promo-status.err { color: #fca5a5; }
   </style>
 </head>
 <body>
@@ -157,6 +165,15 @@
             <span>Email address</span>
             <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
           </label>
+
+          <div class="field" id="promoField">
+            <span>Promo code</span>
+            <div class="promo-row">
+              <input id="promo" autocomplete="off" placeholder="NEWYEAR20">
+              <button type="button" id="applyPromo">Apply</button>
+            </div>
+            <div id="promoStatus" class="promo-status"></div>
+          </div>
 
           <div class="field">
             <span>Card information</span>
@@ -240,10 +257,15 @@
     const kind = (params.get('kind') || 'sale').toLowerCase();
     const licenseKey = (params.get('key') || '').toLowerCase();
     const queriesParam = params.get('queries') || '';
+    const promoParam = (params.get('promo') || '').trim().toUpperCase();
+    const emailParam = (params.get('email') || '').trim();
     const isAccessory = kind === 'upgrade' || kind === 'topup';
     const attemptStorageKey = `loki_checkout_attempt:${kind}:${licenseKey || plan}:${program}`;
     let config = null;
     let productKey = '';
+    let currentPriceCents = 0;
+    let listPriceCents = 0;
+    let currentPromo = '';
     let currentAttemptId = sessionStorage.getItem(attemptStorageKey) || newAttemptId();
     sessionStorage.setItem(attemptStorageKey, currentAttemptId);
 
@@ -276,6 +298,56 @@
       if (/^3[47]/.test(digits)) return 'AMEX';
       if (/^6(?:011|5)/.test(digits)) return 'DISCOVER';
       return 'CARD';
+    }
+
+    function updatePrice() {
+      const value = currentPriceCents || listPriceCents || 0;
+      document.getElementById('priceText').textContent = money(value);
+      document.getElementById('payBtnText').textContent = `Pay ${money(value)}`;
+    }
+
+    function setPromoMessage(message, ok) {
+      const el = document.getElementById('promoStatus');
+      el.textContent = message || '';
+      el.className = 'promo-status' + (ok === true ? ' ok' : ok === false ? ' err' : '');
+    }
+
+    async function applyPromoCode() {
+      if (isAccessory) return;
+      const email = document.getElementById('email').value.trim();
+      const promo = document.getElementById('promo').value.trim().toUpperCase();
+      if (!email) { setPromoMessage('Enter your email address first.', false); return; }
+      if (!promo) { setPromoMessage('Enter a promo code.', false); return; }
+      const btn = document.getElementById('applyPromo');
+      btn.disabled = true;
+      setPromoMessage('Checking promo code...', null);
+      try {
+        const response = await fetch(`${BACKEND_URL}/api/authorize-net/quote`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ plan, program, email, promo }),
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.success) {
+          currentPromo = '';
+          currentPriceCents = listPriceCents;
+          updatePrice();
+          setPromoMessage(data.error || 'That promo code is not valid.', false);
+          return;
+        }
+        currentPromo = data.promo ? data.promo.code : '';
+        listPriceCents = data.listPriceCents;
+        currentPriceCents = data.priceCents;
+        updatePrice();
+        setPromoMessage(`Promo applied — save ${money(data.discountCents)}.`, true);
+      } catch (error) {
+        currentPromo = '';
+        currentPriceCents = listPriceCents;
+        updatePrice();
+        setPromoMessage('Could not check that promo code. Please try again.', false);
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     async function loadCheckout() {
@@ -323,8 +395,16 @@
           li.querySelector('span').textContent = feature;
           featureList.appendChild(li);
         }
-        document.getElementById('priceText').textContent = money(product.priceCents);
-        document.getElementById('payBtnText').textContent = `Pay ${money(product.priceCents)}`;
+        listPriceCents = product.priceCents;
+        currentPriceCents = product.priceCents;
+        if (!isAccessory) {
+          document.getElementById('promoField').hidden = false;
+          document.getElementById('promo').value = promoParam || '';
+        } else {
+          document.getElementById('promoField').hidden = true;
+        }
+        if (emailParam) document.getElementById('email').value = emailParam;
+        updatePrice();
         document.getElementById('loadingPage').hidden = true;
         document.getElementById('checkoutShell').hidden = false;
       } catch (error) {
@@ -377,6 +457,19 @@
       this.value = this.value.replace(/\D/g, '').slice(0, 4);
     });
 
+    document.getElementById('applyPromo').addEventListener('click', applyPromoCode);
+    document.getElementById('promo').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') { event.preventDefault(); applyPromoCode(); }
+    });
+    document.getElementById('email').addEventListener('input', function() {
+      if (currentPromo) {
+        currentPromo = '';
+        currentPriceCents = listPriceCents;
+        updatePrice();
+        setPromoMessage('');
+      }
+    });
+
     document.getElementById('checkoutForm').addEventListener('submit', async function(event) {
       event.preventDefault();
       showError('');
@@ -403,6 +496,7 @@
           zip: document.getElementById('zip').value.trim(),
           country: document.getElementById('country').value,
         };
+        if (!isAccessory && currentPromo) payload.promo = currentPromo;
         if (isAccessory) {
           payload.key = licenseKey;
           if (kind === 'topup') payload.queries = Number(queriesParam);
